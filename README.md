@@ -161,6 +161,7 @@ It checks each device before installing and skips any device the build cannot ru
 <a href="https://gist.github.com/jacob-adm/5ca89ac799885954cc18e3dbc838a31c"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/concept-pair-grader.svg"><img src="assets/concept-pair-grader.svg" alt="concept-pair-grader" width="49%"></picture></a>
 <a href="https://github.com/jacob-adm/ergonet-artifacts"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/ergonet.svg"><img src="assets/ergonet.svg" alt="ergonet demo" width="49%"></picture></a>
 <a href="https://ergonet-tracker-showcase.netlify.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/ergonet-tracker.svg"><img src="assets/ergonet-tracker.svg" alt="ergonet-tracker showcase" width="49%"></picture></a>
+<a href="https://promptpro.godaddysites.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/promptpro.svg"><img src="assets/promptpro.svg" alt="PromptPro" width="49%"></picture></a>
 <a href="field-study.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/studies.svg"><img src="assets/studies.svg" alt="Studies" width="49%"></picture></a>
 </p>
 

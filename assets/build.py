@@ -58,6 +58,9 @@ TOOLS = {
     "ergonet-tracker": ("Project tracker that compiles Gherkin stories into the context an agent needs, "
                         "standalone or linked to Ergonet. Not publicly available.",
                         "ergonet-tracker-showcase.netlify.app", ["demo video", "diagrams", "Gherkin"]),
+    "promptpro": ("Desktop prompt manager for macOS and Linux, with clipboard capture and a Chrome "
+                  "extension that shares the same local library. Not released yet.",
+                  "promptpro.godaddysites.com", ["macOS", "Linux", "Chrome extension"]),
     "studies": ("Field study, attack replays, benchmarks and related tools, with the method and "
                 "evidence behind each tool and what it missed.",
                 "field-study.md and replays.md", ["method", "replays", "benchmarks"]),
