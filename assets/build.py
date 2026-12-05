@@ -49,6 +49,9 @@ TOOLS = {
     "air-sweep": ("Lists the aircraft near a point right now, nearest first, as a command, one "
                   "JSON object or an MCP tool an agent can call.",
                   "air-sweep --json --airborne LAT LON", ["MCP", "JSON", "ADS-B"]),
+    "origin-count": ("Counts the independent origins among the articles an agent holds, so "
+                     "copies of one report are not counted as separate confirmations.",
+                     "origin-count --json --bundle FILE", ["MCP", "JSON", "Offline"]),
     "bug-age": ("Measures how long fixed bugs lived, in commits, days and releases, from git "
                 "history alone. Rust and Python projects.",
                 "pip install bug-age", ["JSON", "metrics"]),
@@ -72,7 +75,7 @@ TOOLS = {
 GROUPS = {
     "g1": ("01", "Agent harness", "Contain and audit the agent itself, before, during and after a session."),
     "g2": ("02", "Agentic DevOps", "Gates for repositories where coding agents write the branches, pull requests and dependency changes."),
-    "g3": ("03", "Agent tools", "Commands and MCP tools an agent calls for live data."),
+    "g3": ("03", "Agent tools", "Commands and MCP tools an agent calls during a task."),
     "g4": ("04", "Mobile", "Builds onto every device on the desk at once."),
     "g5": ("05", "Research", "Measurement, experiments and the studies behind the tools."),
 }
