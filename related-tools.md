@@ -108,3 +108,12 @@ Every tool that ran Semgrep's GitHub Actions rules, Checkov, KICS or CodeQL caug
 | air-sweep | Apache-2.0 | One sweep as a command, a JSON object or a single MCP tool, with no dependencies |
 
 air-sweep was written from the idea of termradar and shares no code with it. skyglance 0.2.1 was run next to air-sweep on the same point, and the figures are in air-sweep's [other tools](https://github.com/jacob-adm/air-sweep/blob/main/docs/other-tools.md) page.
+
+## Independent origins of a report: origin-count
+
+| Tool | Licence | Approach |
+|:--|:--|:--|
+| [corroborate-mcp](https://github.com/chefcohen/corroborate-mcp) | MIT | MCP server that takes a claim, searches for coverage and groups it by headline |
+| origin-count | Apache-2.0 | Offline command and MCP tool that compares the body text and labels of documents the caller already holds |
+
+corroborate-mcp was not run here, and its row is taken from its README. The two are set side by side in origin-count's [other tools](https://github.com/jacob-adm/origin-count/blob/main/docs/other-tools.md) page.

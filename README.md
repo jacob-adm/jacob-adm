@@ -139,9 +139,12 @@ These stacks are shell pipelines. [suite-gate](https://github.com/jacob-adm/suit
 
 <p>
 <a href="https://github.com/jacob-adm/air-sweep"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/air-sweep.svg"><img src="assets/air-sweep.svg" alt="air-sweep" width="49%"></picture></a>
+<a href="https://github.com/jacob-adm/origin-count"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/origin-count.svg"><img src="assets/origin-count.svg" alt="origin-count" width="49%"></picture></a>
 </p>
 
 air-sweep lists the aircraft near a latitude and longitude once and exits, as text, as one JSON object or as an MCP tool. It installs from GitHub with `pip install git+https://github.com/jacob-adm/air-sweep` and is not on PyPI.
+
+An agent that researches a claim often finds one wire report republished on several sites and counts each copy as another confirmation. origin-count takes the text or HTML of the pages the agent has fetched and reports how many separate sources they come from, with the evidence for each match. It runs offline and returns none of the pages' wording, so an instruction hidden in a page cannot reach the agent through it. It installs from GitHub with `pip install git+https://github.com/jacob-adm/origin-count` and is not on PyPI.
 
 <h2 id="04-mobile"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/g4.svg"><img src="assets/g4.svg" alt="04 Mobile" width="100%"></picture></h2>
 
@@ -201,6 +204,7 @@ Each tool was then checked against the tools already available, in a field study
 
 - **New.** All nine were first published in November 2026 and have been tested on demo and public repositories.
 - **air-sweep** was first published in December 2026. Its positions come from adsb.lol, which allows 500 requests a day without a key, and it lists only the aircraft that receivers feeding that network hear.
+- **origin-count** was first published in December 2026. It finds copies that share text or a label, and it does not detect a copy that was rewritten. Its one measurement on live pages covers a single day.
 - **trust-path** covers ground that zizmor, poutine, octoscan and Gato-X also cover. Its benchmark shows where it and zizmor report the same findings and where they differ. Some of those differences may belong upstream rather than in a separate tool. Replayed against the TanStack worm of May 2026, it missed the attack until 0.6.0, which follows pull request code through the Actions cache.
 - **release-drift** checks PyPI and npm releases. Replayed against six malicious package releases from 2026, version 0.1.2 reported five and 0.2.0 reports all six. See [Replaying the 2026 attacks](replays.md). On 119 attack samples from 2026 it had not been tuned on, it reported 114. On ordinary releases it stops about 1 in 10 single-version updates of popular packages, 1 in 5 to 1 in 3 for wheels, larger version jumps and less popular packages, and 2 in 5 for less popular PyPI packages. Most of those stops are changed build scripts, rebuilt binaries and new dependencies ([measurement](https://github.com/jacob-adm/release-drift/blob/main/docs/noise.md)).
 - **git-overlap** reports textual conflicts only. Symbol-level overlap, a merge order and a live view are in Grove, not here.
