@@ -98,3 +98,13 @@ Test, 27 November 2026: one demo branch that adds a `pull_request_target` workfl
 | [Mergeward](https://github.com/pOkY-dev/mergeward) at commit 74aab7b | No licence file | A GitHub Action for pull requests written by agents, with deterministic scans, model triage for unclear cases and human approval. Its README describes it as a prototype | Reports the branch as clean, run locally without a model key and with its default configuration of Gitleaks, Semgrep's security-audit pack and a curl to shell pattern |
 
 Every tool that ran Semgrep's GitHub Actions rules, Checkov, KICS or CodeQL caught the workflow injection on the same line. These tools combine scanners that read code for vulnerabilities, secrets and vulnerable dependencies, and most of them scan the whole directory. suite-gate combines tools that read what a branch changes since its base in what runs or is trusted, so it also reported the agent file, the install script and the overlap, and not the missing lockfile. The two kinds stack. A SecGate job, a code scanning upload or reviewdog can run beside the suite-gate Action on the same pull request.
+
+## Aircraft near a point: air-sweep
+
+| Tool | Licence | Approach |
+|:--|:--|:--|
+| [termradar](https://github.com/rusty3699/termradar) | MIT | Live radar in the terminal for a person, redrawn until it is stopped |
+| [skyglance](https://github.com/darshjoshi/skyglance-mcp) | MIT | MCP server with 24 tools for questions about aircraft |
+| air-sweep | Apache-2.0 | One sweep as a command, a JSON object or a single MCP tool, with no dependencies |
+
+air-sweep was written from the idea of termradar and shares no code with it. skyglance 0.2.1 was run next to air-sweep on the same point, and the figures are in air-sweep's [other tools](https://github.com/jacob-adm/air-sweep/blob/main/docs/other-tools.md) page.
