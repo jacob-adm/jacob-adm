@@ -46,6 +46,9 @@ TOOLS = {
     "devdrop": ("Installs one Android or iOS build on every attached phone, tablet, emulator and "
                 "simulator, and skips any device the build cannot run on, with the reason.",
                 "pip install git+https://github.com/jacob-adm/devdrop", ["JUnit", "JSON", "adb", "Xcode"]),
+    "air-sweep": ("Lists the aircraft near a point right now, nearest first, as a command, one "
+                  "JSON object or an MCP tool an agent can call.",
+                  "air-sweep --json --airborne LAT LON", ["MCP", "JSON", "ADS-B"]),
     "bug-age": ("Measures how long fixed bugs lived, in commits, days and releases, from git "
                 "history alone. Rust and Python projects.",
                 "pip install bug-age", ["JSON", "metrics"]),
@@ -68,6 +71,7 @@ GROUPS = {
     "g2": ("02", "Agentic DevOps", "Gates for repositories where coding agents write the branches, pull requests and dependency changes."),
     "g3": ("03", "Mobile", "Builds onto every device on the desk at once."),
     "g4": ("04", "Research", "Measurement, experiments and the studies behind the tools."),
+    "g5": ("05", "Agent tools", "Commands and MCP tools an agent calls for live data."),
 }
 
 

@@ -188,9 +188,18 @@ Each tool was then checked against the tools already available, in a field study
 
 </details>
 
+<h2 id="05-agent-tools"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/g5.svg"><img src="assets/g5.svg" alt="05 Agent tools" width="100%"></picture></h2>
+
+<p>
+<a href="https://github.com/jacob-adm/air-sweep"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/air-sweep.svg"><img src="assets/air-sweep.svg" alt="air-sweep" width="49%"></picture></a>
+</p>
+
+air-sweep lists the aircraft near a latitude and longitude once and exits, as text, as one JSON object or as an MCP tool. It installs from GitHub with `pip install git+https://github.com/jacob-adm/air-sweep` and is not on PyPI.
+
 ## Status and limits
 
 - **New.** All nine were first published in November 2026 and have been tested on demo and public repositories.
+- **air-sweep** was first published in December 2026. Its positions come from adsb.lol, which allows 500 requests a day without a key, and it lists only the aircraft that receivers feeding that network hear.
 - **trust-path** covers ground that zizmor, poutine, octoscan and Gato-X also cover. Its benchmark shows where it and zizmor report the same findings and where they differ. Some of those differences may belong upstream rather than in a separate tool. Replayed against the TanStack worm of May 2026, it missed the attack until 0.6.0, which follows pull request code through the Actions cache.
 - **release-drift** checks PyPI and npm releases. Replayed against six malicious package releases from 2026, version 0.1.2 reported five and 0.2.0 reports all six. See [Replaying the 2026 attacks](replays.md). On 119 attack samples from 2026 it had not been tuned on, it reported 114. On ordinary releases it stops about 1 in 10 single-version updates of popular packages, 1 in 5 to 1 in 3 for wheels, larger version jumps and less popular packages, and 2 in 5 for less popular PyPI packages. Most of those stops are changed build scripts, rebuilt binaries and new dependencies ([measurement](https://github.com/jacob-adm/release-drift/blob/main/docs/noise.md)).
 - **git-overlap** reports textual conflicts only. Symbol-level overlap, a merge order and a live view are in Grove, not here.
