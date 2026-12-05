@@ -69,9 +69,9 @@ TOOLS = {
 GROUPS = {
     "g1": ("01", "Agent harness", "Contain and audit the agent itself, before, during and after a session."),
     "g2": ("02", "Agentic DevOps", "Gates for repositories where coding agents write the branches, pull requests and dependency changes."),
-    "g3": ("03", "Mobile", "Builds onto every device on the desk at once."),
-    "g4": ("04", "Research", "Measurement, experiments and the studies behind the tools."),
-    "g5": ("05", "Agent tools", "Commands and MCP tools an agent calls for live data."),
+    "g3": ("03", "Agent tools", "Commands and MCP tools an agent calls for live data."),
+    "g4": ("04", "Mobile", "Builds onto every device on the desk at once."),
+    "g5": ("05", "Research", "Measurement, experiments and the studies behind the tools."),
 }
 
 

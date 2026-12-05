@@ -6,7 +6,7 @@
 
 Tools for QA, agent harnesses and DevOps toolchains.
 
-<b><a href="#01-agent-harness">Agent harness</a>&emsp;<a href="#02-agentic-devops">Agentic DevOps</a>&emsp;<a href="#03-mobile">Mobile</a>&emsp;<a href="#04-research">Research</a>&emsp;<a href="#status-and-limits">Status and limits</a></b>
+<b><a href="#01-agent-harness">Agent harness</a>&emsp;<a href="#02-agentic-devops">Agentic DevOps</a>&emsp;<a href="#03-agent-tools">Agent tools</a>&emsp;<a href="#04-mobile">Mobile</a>&emsp;<a href="#05-research">Research</a>&emsp;<a href="#status-and-limits">Status and limits</a></b>
 
 </div>
 
@@ -135,7 +135,15 @@ These stacks are shell pipelines. [suite-gate](https://github.com/jacob-adm/suit
 
 </details>
 
-<h2 id="03-mobile"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/g3.svg"><img src="assets/g3.svg" alt="03 Mobile" width="100%"></picture></h2>
+<h2 id="03-agent-tools"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/g3.svg"><img src="assets/g3.svg" alt="03 Agent tools" width="100%"></picture></h2>
+
+<p>
+<a href="https://github.com/jacob-adm/air-sweep"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/air-sweep.svg"><img src="assets/air-sweep.svg" alt="air-sweep" width="49%"></picture></a>
+</p>
+
+air-sweep lists the aircraft near a latitude and longitude once and exits, as text, as one JSON object or as an MCP tool. It installs from GitHub with `pip install git+https://github.com/jacob-adm/air-sweep` and is not on PyPI.
+
+<h2 id="04-mobile"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/g4.svg"><img src="assets/g4.svg" alt="04 Mobile" width="100%"></picture></h2>
 
 <p>
 <a href="https://github.com/jacob-adm/devdrop"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/devdrop.svg"><img src="assets/devdrop.svg" alt="devdrop" width="49%"></picture></a>
@@ -154,7 +162,7 @@ It checks each device before installing and skips any device the build cannot ru
 
 </details>
 
-<h2 id="04-research"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/g4.svg"><img src="assets/g4.svg" alt="04 Research" width="100%"></picture></h2>
+<h2 id="05-research"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/g5.svg"><img src="assets/g5.svg" alt="05 Research" width="100%"></picture></h2>
 
 <p>
 <a href="https://github.com/jacob-adm/bug-age"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/bug-age.svg"><img src="assets/bug-age.svg" alt="bug-age" width="49%"></picture></a>
@@ -187,14 +195,6 @@ Each tool was then checked against the tools already available, in a field study
 | [trust-path benchmark](https://github.com/jacob-adm/trust-path/blob/main/docs/benchmark.md) | Pinned public repositories, with zizmor's findings shown per workflow file |
 
 </details>
-
-<h2 id="05-agent-tools"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/g5.svg"><img src="assets/g5.svg" alt="05 Agent tools" width="100%"></picture></h2>
-
-<p>
-<a href="https://github.com/jacob-adm/air-sweep"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/air-sweep.svg"><img src="assets/air-sweep.svg" alt="air-sweep" width="49%"></picture></a>
-</p>
-
-air-sweep lists the aircraft near a latitude and longitude once and exits, as text, as one JSON object or as an MCP tool. It installs from GitHub with `pip install git+https://github.com/jacob-adm/air-sweep` and is not on PyPI.
 
 ## Status and limits
 
