@@ -144,7 +144,7 @@ These stacks are shell pipelines. [suite-gate](https://github.com/jacob-adm/suit
 
 air-sweep lists the aircraft near a latitude and longitude once and exits, as text, as one JSON object or as an MCP tool. It installs from GitHub with `pip install git+https://github.com/jacob-adm/air-sweep` and is not on PyPI.
 
-origin-count takes the articles an agent already holds and reports how many independent origins they have. Copies of one report count as one origin, and each join is listed with its evidence. It runs offline, returns no wording from the articles, installs from GitHub with `pip install git+https://github.com/jacob-adm/origin-count` and is not on PyPI.
+An agent that researches a claim often finds one wire report republished on several sites and counts each copy as another confirmation. origin-count takes the text or HTML of the pages the agent has fetched and reports how many separate sources they come from, with the evidence for each match. It runs offline and returns none of the pages' wording, so an instruction hidden in a page cannot reach the agent through it. It installs from GitHub with `pip install git+https://github.com/jacob-adm/origin-count` and is not on PyPI.
 
 <h2 id="04-mobile"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/g4.svg"><img src="assets/g4.svg" alt="04 Mobile" width="100%"></picture></h2>
 

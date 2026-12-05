@@ -49,8 +49,8 @@ TOOLS = {
     "air-sweep": ("Lists the aircraft near a point right now, nearest first, as a command, one "
                   "JSON object or an MCP tool an agent can call.",
                   "air-sweep --json --airborne LAT LON", ["MCP", "JSON", "ADS-B"]),
-    "origin-count": ("Counts the independent origins among the articles an agent holds, so "
-                     "copies of one report are not counted as separate confirmations.",
+    "origin-count": ("Tells an agent how many separate sources are behind a set of news pages. "
+                     "Republished copies of one report count once.",
                      "origin-count --json --bundle FILE", ["MCP", "JSON", "Offline"]),
     "bug-age": ("Measures how long fixed bugs lived, in commits, days and releases, from git "
                 "history alone. Rust and Python projects.",
