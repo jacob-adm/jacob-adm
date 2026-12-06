@@ -52,9 +52,9 @@ TOOLS = {
     "origin-count": ("Tells an agent how many separate sources are behind a set of news pages. "
                      "Republished copies of one report count once.",
                      "origin-count --json --bundle FILE", ["MCP", "JSON", "Offline"]),
-    "rule-truth": ("Shows where a permission rule tester disagrees with the agent harness. "
-                   "Scores its answers against decisions recorded from Claude Code.",
-                   "rule-truth score predictions.json", ["JSON", "Offline", "Claude Code"]),
+    "rule-truth": ("Tests whether the deny rules in an agent harness settings file hold when a "
+                   "command is written another way. Decisions come from Claude Code itself.",
+                   "rule-truth probe --run .claude/settings.json", ["JSON", "Sandboxed", "Claude Code"]),
     "bug-age": ("Measures how long fixed bugs lived, in commits, days and releases, from git "
                 "history alone. Rust and Python projects.",
                 "pip install bug-age", ["JSON", "metrics"]),
