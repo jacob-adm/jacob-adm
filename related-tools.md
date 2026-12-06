@@ -117,13 +117,3 @@ air-sweep was written from the idea of termradar and shares no code with it. sky
 | origin-count | Apache-2.0 | Offline command and MCP tool that compares the body text and labels of documents the caller already holds |
 
 corroborate-mcp was not run here, and its row is taken from its README. The two are set side by side in origin-count's [other tools](https://github.com/jacob-adm/origin-count/blob/main/docs/other-tools.md) page.
-
-## Recorded permission decisions of a harness: rule-truth
-
-| Tool | Licence | Approach |
-|:--|:--|:--|
-| [perm-dryrun](https://github.com/ecoreal/perm-dryrun) | MIT | Command that answers allow, ask or deny for a shell command under Claude Code settings files, from the documented rules |
-| [RuleWitness](https://github.com/vlovers/rulewitness) | MIT | Compares the permission rules of two Git revisions and runs policy assertions, within its own documented model |
-| rule-truth | Apache-2.0 | Decisions recorded by running the harness, and a scorer that compares another tool's answers with them |
-
-perm-dryrun 0.1.0 was run on every recorded case, and the figures are in rule-truth's [other tools](https://github.com/jacob-adm/rule-truth/blob/main/docs/other-tools.md) page. RuleWitness was not run here, and its row is taken from its documentation.
