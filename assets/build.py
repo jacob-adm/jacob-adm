@@ -1,12 +1,15 @@
-"""Generate the profile README's SVG cards, group headers and flow diagram.
+"""Generate the profile README's SVG cards and flow diagram.
 
 The flow diagram is split into a rail and one image per tool so each tool links to
 its repository; GitHub shows SVGs as images, so links inside one SVG do nothing.
 
 Run from the repository root with python3 assets/build.py.
-Writes assets/<name>.svg (light) and assets/dark/<name>.svg (dark), and the
-flow block of README.md between its flow:begin and flow:end markers.
+Writes assets/<name>.svg (light) and assets/dark/<name>.svg (dark), the flow block
+of README.md between its flow:begin and flow:end markers, and the alt text and width
+of each card in README.md. The alt text repeats the card's description, and the fixed
+width makes the cards stack on a phone instead of shrinking.
 """
+import re
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -23,14 +26,14 @@ THEMES = {
 
 TOOLS = {
     "homenet": ("Architecture blueprint of homenet, an agent context harness for a human operator, "
-                "with six diagrams and a recorded walkthrough of its HUD.",
+                "with seven diagrams and a recorded walkthrough. Not publicly available.",
                 "homenet-master-blueprint.netlify.app", ["architecture", "diagrams", "video"]),
     "glassbox": ("Reports what an agent started from your terminal can read, what it leaves "
                  "behind, and what it does while it runs. macOS and Linux.",
                  "brew install jacob-adm/tap/glassbox", ["gate", "JSON", "Rust"]),
     "workstation": ("Hardened, reproducible environment for running coding agents, with supply-chain "
-                    "quarantine, credential isolation, worktree isolation, task-queue supervision.",
-                    "./tests/sandbox.sh", ["Ubuntu", "macOS", "shell"]),
+                    "quarantine, credential and worktree isolation, and a supervised task queue.",
+                    "github.com/jacob-adm/ai-automation-engineer-workstation", ["Ubuntu", "macOS config only", "shell"]),
     "harness-2609": ("Small coding agent harness that implements the 18 recommendations of "
                      "arXiv 2609.00006, each traced to a test. Independent and unofficial.",
                      'h2609 --check "make test" "Fix the failing test"', ["sandbox", "MCP", "ACP"]),
@@ -47,7 +50,7 @@ TOOLS = {
         "pip install pr-merge-audit", ["agent pull requests", "JSON report"]),
     "release-drift": ("Compares each package a lockfile change upgrades, so an agent's dependency bump shows the new code that runs at install or startup.",
         "pip install release-drift", ["CI recipe", "JSON", "PyPI", "npm"]),
-    "suite-gate": ("Runs the branch and pull request checks above together and gives one verdict from versioned rules, as a command, a GitHub Action or an MCP server for agents.",
+    "suite-gate": ("Runs git-surface, trust-path, release-drift and git-overlap on a branch and gives one verdict from versioned rules. Command, GitHub Action or MCP server.",
         "pip install suite-gate", ["GitHub Action", "MCP", "JSON"]),
     "devdrop": ("Installs one Android or iOS build on every attached phone, tablet, emulator and "
                 "simulator, and skips any device the build cannot run on, with the reason.",
@@ -64,27 +67,18 @@ TOOLS = {
     "concept-pair-grader": ("Notebook that measures whether independent human and AI judges agree with "
                             "the 38 grades in an interdisciplinary concept assessment.",
                             "concept_pair_grader.ipynb", ["notebook", "AI judges", "Krippendorff's alpha"]),
-    "ergonet": ("Uncut demo of Ergonet, a multi-agent development system with sandboxed "
-                "containers, spend limits and human review gates. Not publicly available.",
+    "ergonet": ("Recorded demo of Ergonet, a multi-agent development system. The three deliverables "
+                "shown were prepared in advance. Not publicly available.",
                 "jacob-adm.github.io/ergonet-artifacts", ["demo video", "walkthrough", "known issue"]),
     "ergonet-tracker": ("Project tracker that compiles Gherkin stories into the context an agent needs, "
                         "standalone or linked to Ergonet. Not publicly available.",
                         "ergonet-tracker-showcase.netlify.app", ["demo video", "diagrams", "Gherkin"]),
-    "promptpro": ("Desktop prompt manager for macOS and Linux, with clipboard capture and a browser "
+    "PromptPro": ("Desktop prompt manager for macOS and Linux, with clipboard capture and a browser "
                   "extension that shares the same local library.",
                   "github.com/jacob-adm/promptpro", ["macOS", "Linux", "browser extension"]),
     "studies": ("Field study, attack replays, benchmarks and related tools, with the method and "
                 "evidence behind each tool and what it missed.",
                 "field-study.md and replays.md", ["method", "replays", "benchmarks"]),
-}
-
-GROUPS = {
-    "g1": ("01", "Agent harness", "Contain and audit the agent itself, before, during and after a session."),
-    "g2": ("02", "Agentic DevOps", "Gates for repositories where coding agents write the branches, pull requests and dependency changes."),
-    "g3": ("03", "Agent tools", "Commands and MCP tools an agent calls during a task."),
-    "g4": ("04", "Mobile", "Builds onto every device on the desk at once."),
-    "g5": ("05", "Apps", "Desktop apps for everyday work."),
-    "g6": ("06", "Research", "Measurement, experiments and the studies behind the tools."),
 }
 
 
@@ -107,29 +101,23 @@ def svg(w, h, body):
 def card(name, t):
     desc, install, chips = TOOLS[name]
     w, h = 420, 172
+    size = min(12, round(356 / (0.61 * len(install)), 1))  # a long command shrinks to fit its box
     b = [f'<rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="10" fill="{t["bg"]}" stroke="{t["border"]}"/>',
          f'<rect x="0.5" y="0.5" width="5" height="{h-1}" rx="2" fill="{t["accent"]}"/>',
          f'<text x="22" y="34" font-family="{MONO}" font-size="17" font-weight="700" fill="{t["text"]}">{escape(name)}</text>']
-    for i, line in enumerate(wrap(desc, 54)[:3]):
+    lines = wrap(desc, 54)
+    if len(lines) > 3:
+        raise ValueError(f"{name}: description does not fit on three lines")
+    for i, line in enumerate(lines):
         b.append(f'<text x="22" y="{60 + i*19}" font-family="{FONT}" font-size="13.5" fill="{t["muted"]}">{escape(line)}</text>')
     b.append(f'<rect x="22" y="{h-62}" width="{w-44}" height="24" rx="5" fill="{t["code"]}"/>')
-    b.append(f'<text x="32" y="{h-45}" font-family="{MONO}" font-size="12" fill="{t["text"]}">{escape(install)}</text>')
+    b.append(f'<text x="32" y="{h-45}" font-family="{MONO}" font-size="{size}" fill="{t["text"]}">{escape(install)}</text>')
     x = 22
     for c in chips:
         cw = 7 * len(c) + 16
         b.append(f'<rect x="{x}" y="{h-30}" width="{cw}" height="20" rx="10" fill="{t["chip"]}"/>')
         b.append(f'<text x="{x + cw/2}" y="{h-16}" text-anchor="middle" font-family="{FONT}" font-size="11.5" font-weight="600" fill="{t["accent"]}">{escape(c)}</text>')
         x += cw + 6
-    return svg(w, h, "".join(b))
-
-
-def header(key, t):
-    num, title, sub = GROUPS[key]
-    w, h = 860, 64
-    b = [f'<text x="0" y="30" font-family="{MONO}" font-size="15" font-weight="700" fill="{t["accent"]}">{num}</text>',
-         f'<text x="34" y="30" font-family="{FONT}" font-size="22" font-weight="700" fill="{t["text"]}">{escape(title)}</text>',
-         f'<text x="34" y="52" font-family="{FONT}" font-size="14" fill="{t["muted"]}">{escape(sub)}</text>',
-         f'<line x1="0" y1="62.5" x2="{w}" y2="62.5" stroke="{t["border"]}"/>']
     return svg(w, h, "".join(b))
 
 
@@ -144,6 +132,7 @@ STAGES = [
 
 REPO = "https://github.com/jacob-adm/"
 CELL_W, CELL_H, RAIL_H = 172, 32, 66
+CARD_W = 410
 BEGIN, END = "<!-- flow:begin -->", "<!-- flow:end -->"
 
 
@@ -198,7 +187,14 @@ def write_readme():
     readme = OUT.parent / "README.md"
     s = readme.read_text()
     a, b = s.index(BEGIN) + len(BEGIN), s.index(END)
-    readme.write_text(s[:a] + "\n" + flow_html() + "\n" + s[b:])
+    s = s[:a] + "\n" + flow_html() + "\n" + s[b:]
+    for name, (desc, _, _) in TOOLS.items():
+        alt = escape(f"{name}. {desc}", {'"': "&quot;"})
+        s, n = re.subn(rf'(<img src="assets/{name.lower()}\.svg") alt="[^"]*" width="[^"]*"',
+                       lambda m: f'{m[1]} alt="{alt}" width="{CARD_W}"', s)
+        if n != 1:
+            raise ValueError(f"{name}: {n} cards in README.md")
+    readme.write_text(s)
 
 
 def main():
@@ -206,9 +202,7 @@ def main():
         d = OUT if theme == "light" else OUT / "dark"
         d.mkdir(exist_ok=True)
         for name in TOOLS:
-            (d / f"{name}.svg").write_text(card(name, t))
-        for key in GROUPS:
-            (d / f"{key}.svg").write_text(header(key, t))
+            (d / f"{name.lower()}.svg").write_text(card(name, t))
         f = d / "flow"
         f.mkdir(exist_ok=True)
         (f / "rail.svg").write_text(rail(t))

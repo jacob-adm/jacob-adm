@@ -1,6 +1,6 @@
 # Replaying the 2026 supply-chain attacks
 
-The suite was tested against five real supply-chain attacks from 2026, seven releases in all, and then against 121 attack samples it had not been tuned on, to see whether each tool
+The suite was tested against five real supply-chain attacks from 2026, covering six package releases and one repository's workflows, and then against 121 attack samples it had not been tuned on, to see whether each tool
 raises a warning on the actual attack and not only on examples written for its tests. This page
 lists what was run, what each tool reported, what it missed, and what was changed as a result.
 
