@@ -34,6 +34,9 @@ TOOLS = {
     "harness-2609": ("Small coding agent harness that implements the 18 recommendations of "
                      "arXiv 2609.00006, each traced to a test. Independent and unofficial.",
                      'h2609 --check "make test" "Fix the failing test"', ["sandbox", "MCP", "ACP"]),
+    "harness2": ("Google Research framework that refines an agent's harness for each task. My merge "
+                 "removes listed API keys and host tokens from agent subprocesses.",
+                 "google-research/harness2 pull request 37", ["contributor", "merged", "Python"]),
     "git-surface": ("Flags agent branches that change what runs or is trusted, such as CLAUDE.md, AGENTS.md, .mcp.json, hooks, workflows and lockfiles.",
         "pip install git-surface", ["CI recipe", "agent configs", "JSON"]),
     "git-overlap": ("Shows which parallel agent branches will conflict before any merge, including uncommitted work in agent worktrees.",

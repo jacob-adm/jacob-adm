@@ -31,6 +31,7 @@ The command-line tools run unattended, in a CI job, a git hook or an agent harne
 <a href="https://github.com/jacob-adm/glassbox"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/glassbox.svg"><img src="assets/glassbox.svg" alt="glassbox" width="49%"></picture></a>
 <a href="https://github.com/jacob-adm/ai-automation-engineer-workstation"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/workstation.svg"><img src="assets/workstation.svg" alt="ai-automation-engineer-workstation" width="49%"></picture></a>
 <a href="https://github.com/jacob-adm/harness-2609"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/harness-2609.svg"><img src="assets/harness-2609.svg" alt="harness-2609" width="49%"></picture></a>
+<a href="https://github.com/google-research/harness2/pull/37"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/harness2.svg"><img src="assets/harness2.svg" alt="harness2 contribution" width="49%"></picture></a>
 </p>
 
 <details>
@@ -211,6 +212,7 @@ Each tool was then checked against the tools already available, in a field study
 
 - **New.** All nine were first published in November 2026 and have been tested on demo and public repositories.
 - **harness-2609** was first published in December 2026. It has been run on small tasks only, and nothing yet measures how well it solves real ones. AI agents have tested its safety controls and no person has. It is not on PyPI.
+- **harness2** is a Google Research project, not one of mine. I contributed the fix on the card, merged in November 2026. It removes a fixed list of variables from the environment and is not a sandbox.
 - **air-sweep** was first published in December 2026. Its positions come from adsb.lol, which allows 500 requests a day without a key, and it lists only the aircraft that receivers feeding that network hear.
 - **origin-count** was first published in December 2026. It finds copies that share text or a label, and it does not detect a copy that was rewritten. Its one measurement on live pages covers a single day.
 - **trust-path** covers ground that zizmor, poutine, octoscan and Gato-X also cover. Its benchmark shows where it and zizmor report the same findings and where they differ. Some of those differences may belong upstream rather than in a separate tool. Replayed against the TanStack worm of May 2026, it missed the attack until 0.6.0, which follows pull request code through the Actions cache.
