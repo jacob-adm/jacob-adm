@@ -31,6 +31,9 @@ TOOLS = {
     "workstation": ("Hardened, reproducible environment for running coding agents, with supply-chain "
                     "quarantine, credential isolation, worktree isolation, task-queue supervision.",
                     "./tests/sandbox.sh", ["Ubuntu", "macOS", "shell"]),
+    "harness-2609": ("Small coding agent harness that implements the 18 recommendations of "
+                     "arXiv 2609.00006, each traced to a test. Independent and unofficial.",
+                     'h2609 --check "make test" "Fix the failing test"', ["sandbox", "MCP", "ACP"]),
     "git-surface": ("Flags agent branches that change what runs or is trusted, such as CLAUDE.md, AGENTS.md, .mcp.json, hooks, workflows and lockfiles.",
         "pip install git-surface", ["CI recipe", "agent configs", "JSON"]),
     "git-overlap": ("Shows which parallel agent branches will conflict before any merge, including uncommitted work in agent worktrees.",
