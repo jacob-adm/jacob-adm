@@ -1,4 +1,4 @@
-# Tools we did not build
+# Tools I did not build
 
 Most tool ideas should stop before any code is written. This page lists ideas that were measured and
 dropped, with the number that decided each one. It covers work from 26 November to 8 December 2026.
