@@ -6,7 +6,7 @@
 
 Tools for QA, agent harnesses and DevOps toolchains.
 
-<b><a href="#01-agent-harness">Agent harness</a>&emsp;<a href="#02-agentic-devops">Agentic DevOps</a>&emsp;<a href="#03-agent-tools">Agent tools</a>&emsp;<a href="#04-mobile">Mobile</a>&emsp;<a href="#05-research">Research</a>&emsp;<a href="#status-and-limits">Status and limits</a></b>
+<b><a href="#01-agent-harness">Agent harness</a>&emsp;<a href="#02-agentic-devops">Agentic DevOps</a>&emsp;<a href="#03-agent-tools">Agent tools</a>&emsp;<a href="#04-mobile">Mobile</a>&emsp;<a href="#05-apps">Apps</a>&emsp;<a href="#06-research">Research</a>&emsp;<a href="#status-and-limits">Status and limits</a></b>
 
 </div>
 
@@ -165,14 +165,19 @@ It checks each device before installing and skips any device the build cannot ru
 
 </details>
 
-<h2 id="05-research"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/g5.svg"><img src="assets/g5.svg" alt="05 Research" width="100%"></picture></h2>
+<h2 id="05-apps"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/g5.svg"><img src="assets/g5.svg" alt="05 Apps" width="100%"></picture></h2>
+
+<p>
+<a href="https://github.com/jacob-adm/promptpro"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/promptpro.svg"><img src="assets/promptpro.svg" alt="PromptPro" width="49%"></picture></a>
+</p>
+
+<h2 id="06-research"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/g6.svg"><img src="assets/g6.svg" alt="06 Research" width="100%"></picture></h2>
 
 <p>
 <a href="https://github.com/jacob-adm/bug-age"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/bug-age.svg"><img src="assets/bug-age.svg" alt="bug-age" width="49%"></picture></a>
 <a href="https://gist.github.com/jacob-adm/5ca89ac799885954cc18e3dbc838a31c"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/concept-pair-grader.svg"><img src="assets/concept-pair-grader.svg" alt="concept-pair-grader" width="49%"></picture></a>
 <a href="https://github.com/jacob-adm/ergonet-artifacts"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/ergonet.svg"><img src="assets/ergonet.svg" alt="ergonet demo" width="49%"></picture></a>
 <a href="https://ergonet-tracker-showcase.netlify.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/ergonet-tracker.svg"><img src="assets/ergonet-tracker.svg" alt="ergonet-tracker showcase" width="49%"></picture></a>
-<a href="https://promptpro.godaddysites.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/promptpro.svg"><img src="assets/promptpro.svg" alt="PromptPro" width="49%"></picture></a>
 <a href="field-study.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/studies.svg"><img src="assets/studies.svg" alt="Studies" width="49%"></picture></a>
 </p>
 
