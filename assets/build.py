@@ -64,9 +64,9 @@ TOOLS = {
     "ergonet-tracker": ("Project tracker that compiles Gherkin stories into the context an agent needs, "
                         "standalone or linked to Ergonet. Not publicly available.",
                         "ergonet-tracker-showcase.netlify.app", ["demo video", "diagrams", "Gherkin"]),
-    "promptpro": ("Desktop prompt manager for macOS and Linux, with clipboard capture and a Chrome "
-                  "extension that shares the same local library. Not released yet.",
-                  "promptpro.godaddysites.com", ["macOS", "Linux", "Chrome extension"]),
+    "promptpro": ("Desktop prompt manager for macOS and Linux, with clipboard capture and a browser "
+                  "extension that shares the same local library.",
+                  "github.com/jacob-adm/promptpro", ["macOS", "Linux", "browser extension"]),
     "studies": ("Field study, attack replays, benchmarks and related tools, with the method and "
                 "evidence behind each tool and what it missed.",
                 "field-study.md and replays.md", ["method", "replays", "benchmarks"]),
@@ -77,7 +77,8 @@ GROUPS = {
     "g2": ("02", "Agentic DevOps", "Gates for repositories where coding agents write the branches, pull requests and dependency changes."),
     "g3": ("03", "Agent tools", "Commands and MCP tools an agent calls during a task."),
     "g4": ("04", "Mobile", "Builds onto every device on the desk at once."),
-    "g5": ("05", "Research", "Measurement, experiments and the studies behind the tools."),
+    "g5": ("05", "Apps", "Desktop apps for everyday work."),
+    "g6": ("06", "Research", "Measurement, experiments and the studies behind the tools."),
 }
 
 
