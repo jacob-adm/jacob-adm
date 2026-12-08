@@ -23,6 +23,7 @@ This study asked, for each tool, what already exists, what it covers, and where 
 
 ## Related documents
 
+- [Tools we did not build](not-built.md)
 - [Sysinternals Suite study](https://github.com/jacob-adm/glassbox/blob/main/docs/suite-study.md)
 - [Merging and CI for agent workflows](https://github.com/jacob-adm/git-overlap/blob/main/docs/article.md)
 - [trust-path benchmark](https://github.com/jacob-adm/trust-path/blob/main/docs/benchmark.md)

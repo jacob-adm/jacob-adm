@@ -196,6 +196,7 @@ Each tool was then checked against the tools already available, in a field study
 | Study | What it covers |
 |:--|:--|
 | [Field study](field-study.md) | Method and findings, with prior art for every tool and where the gaps were |
+| [Tools we did not build](not-built.md) | Ideas that were measured and dropped, with the number that decided each one |
 | [Replaying the 2026 attacks](replays.md) | Five real supply-chain attacks from 2026, seven releases in all, replayed against trust-path and release-drift, then release-drift against 121 attack samples it had not been tuned on, with what each tool reported, what it missed and what was fixed |
 | [Related tools](related-tools.md) | Other projects alongside these, with what each covers and how they were tested |
 | [Sysinternals Suite study](https://github.com/jacob-adm/glassbox/blob/main/docs/suite-study.md) | All 79 Suite tools, with licence position and which concepts carry over to macOS, Linux and agent tooling |
