@@ -166,6 +166,7 @@ Builds onto every device on the desk at once.
 
 <p>
 <a href="https://github.com/jacob-adm/devdrop"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/devdrop.svg"><img src="assets/devdrop.svg" alt="devdrop. Installs one Android or iOS build on every attached phone, tablet, emulator and simulator, and skips any device the build cannot run on, with the reason." width="410"></picture></a>
+<a href="https://github.com/jacob-adm/devdrop-agent-testers"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/devdrop-agent-testers.svg"><img src="assets/devdrop-agent-testers.svg" alt="devdrop-agent-testers. devdrop and mobile-agent-testers run on the same Android apps, each alone and then together, with every run published." width="410"></picture></a>
 </p>
 
 <details>
@@ -178,6 +179,7 @@ It checks each device before installing and skips any device the build cannot ru
 - Use it to try a release candidate on every device on the desk with one command.
 - Use it to boot a set of emulators and simulators, install, launch and collect launch logs.
 - Use it in CI. `--json` and `--junit FILE` report each device's result.
+- Use it with an AI tester. In the [devdrop-agent-testers](https://github.com/jacob-adm/devdrop-agent-testers) study, devdrop's JSON became the bug report that mobile-agent-testers reproduced.
 
 </details>
 
@@ -223,6 +225,7 @@ Each tool was then checked against the tools already available, in a field study
 | [Merging and CI for agent workflows](https://github.com/jacob-adm/git-overlap/blob/main/docs/article.md) | Xuchen Yao's article mapped point by point to git-overlap and pr-merge-audit |
 | [How long do bugs live?](https://github.com/jacob-adm/bug-age/blob/main/article/ARTICLE.md) | Bug lifespans in two Rust codebases, every figure checked against the data |
 | [trust-path benchmark](https://github.com/jacob-adm/trust-path/blob/main/docs/benchmark.md) | Pinned public repositories, with zizmor's findings shown per workflow file |
+| [devdrop and an AI tester](https://github.com/jacob-adm/devdrop-agent-testers/blob/main/docs/results.md) | devdrop and mobile-agent-testers run on the same Android apps, each alone and then together, with every run published, including the ones that did not work |
 
 </details>
 

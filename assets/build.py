@@ -55,6 +55,9 @@ TOOLS = {
     "devdrop": ("Installs one Android or iOS build on every attached phone, tablet, emulator and "
                 "simulator, and skips any device the build cannot run on, with the reason.",
                 "pip install git+https://github.com/jacob-adm/devdrop", ["JUnit", "JSON", "adb", "Xcode"]),
+    "devdrop-agent-testers": ("devdrop and mobile-agent-testers run on the same Android apps, each alone "
+                              "and then together, with every run published.",
+                              "github.com/jacob-adm/devdrop-agent-testers", ["study", "Android", "AI tester"]),
     "air-sweep": ("Lists the aircraft near a point right now, nearest first, as a command, one "
                   "JSON object or an MCP tool an agent can call.",
                   "air-sweep --json --airborne LAT LON", ["MCP", "JSON", "ADS-B"]),
