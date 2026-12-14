@@ -26,27 +26,27 @@ THEMES = {
 
 TOOLS = {
     "homenet": ("Architecture blueprint of homenet, an agent context harness for a human operator, "
-                "with seven diagrams and a recorded walkthrough. Not publicly available.",
+                "with seven diagrams and two recorded demos. Not publicly available.",
                 "homenet-master-blueprint.netlify.app", ["architecture", "diagrams", "video"]),
     "glassbox": ("Reports what an agent started from your terminal can read, what it leaves "
                  "behind, and what it does while it runs. macOS and Linux.",
                  "brew install jacob-adm/tap/glassbox", ["gate", "JSON", "Rust"]),
     "workstation": ("Hardened, reproducible environment for running coding agents, with supply-chain "
                     "quarantine, credential and worktree isolation, and a supervised task queue.",
-                    "github.com/jacob-adm/ai-automation-engineer-workstation", ["Ubuntu", "macOS config only", "shell"]),
-    "harness-2609": ("Small coding agent harness that implements the 18 recommendations of "
-                     "arXiv 2609.00006, each traced to a test. Independent and unofficial.",
+                    "github.com/jacob-adm/ai-automation-engineer-workstation", ["Ubuntu", "macOS", "shell", "Rust"]),
+    "harness-2609": ("Coding agent harness built from the 18 recommendations of arXiv "
+                     "2609.00006, each traced to a test, four with a stated deviation. Independent and unofficial.",
                      'h2609 --check "make test" "Fix the failing test"', ["sandbox", "MCP", "ACP"]),
-    "harness2": ("Google Research framework that refines an agent's harness for each task. My merge "
+    "harness2": ("Google Research framework that refines an agent's harness for each task. My pull request "
                  "removes listed API keys and host tokens from agent subprocesses.",
                  "google-research/harness2 pull request 37", ["contributor", "merged", "Python"]),
     "git-surface": ("Flags agent branches that change what runs or is trusted, such as CLAUDE.md, AGENTS.md, .mcp.json, hooks, workflows and lockfiles.",
         "pip install git-surface", ["CI recipe", "agent configs", "JSON"]),
     "git-overlap": ("Shows which parallel agent branches will conflict before any merge, including uncommitted work in agent worktrees.",
         "pip install git-overlap", ["parallel agents", "worktrees", "JSON"]),
-    "trust-path": ("Finds where issue or pull request text can reach an AI agent action holding a secret, or a publishing token, in GitHub Actions.",
+    "trust-path": ("Finds where issue or pull request text, or fork code, can reach a secret, a publishing token, a write permission or an AI agent action in GitHub Actions.",
         "pip install trust-path", ["CI recipe", "agent actions", "JSON"]),
-    "pr-merge-audit": ("Merge-tests every open pull request together, so a batch of agent pull requests shows which combine, which conflict and which break tests.",
+    "pr-merge-audit": ("Merge-tests a batch of agent pull requests together and shows which combine, which conflict, which break tests and which were not tried.",
         "pip install pr-merge-audit", ["agent pull requests", "JSON report"]),
     "release-drift": ("Compares each package a lockfile change upgrades, so an agent's dependency bump shows the new code that runs at install or startup.",
         "pip install release-drift", ["CI recipe", "JSON", "PyPI", "npm"]),
@@ -67,8 +67,8 @@ TOOLS = {
     "bug-age": ("Measures how long fixed bugs lived, in commits, days and releases, from git "
                 "history alone. Rust and Python projects.",
                 "pip install bug-age", ["JSON", "metrics"]),
-    "concept-pair-grader": ("Notebook that measures whether independent human and AI judges agree with "
-                            "the 38 grades in an interdisciplinary concept assessment.",
+    "concept-pair-grader": ("Notebook that measures whether independent judges agree with the 38 grades "
+                            "of an interdisciplinary assessment. Only AI models have judged so far.",
                             "concept_pair_grader.ipynb", ["notebook", "AI judges", "Krippendorff's alpha"]),
     "ergonet": ("Recorded demo of Ergonet, a multi-agent development system. The three deliverables "
                 "shown were prepared in advance. Not publicly available.",
