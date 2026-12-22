@@ -39,13 +39,13 @@ Harnesses and environments for running coding agents, and glassbox, which audits
 <details>
 <summary><b>Wire it into an agent harness</b></summary>
 
-Gate the start of an agent on what it could read.
+Gate the start of an agent on what it could read and where it could plant something that runs later.
 
 ```sh
 glassbox reach --strict --json > reach.json && my-agent
 ```
 
-The agent starts only when no sensitive location, such as SSH keys or cloud credentials, is readable.
+The agent starts only when no sensitive location, such as SSH keys or cloud credentials, is readable and no persistence point, such as a shell startup file, can be written or created. Run it inside the agent's sandbox, because an ordinary home directory has writable startup files.
 
 Check what an agent session left behind in launch agents, startup files, git hooks, git config and agent configurations.
 
