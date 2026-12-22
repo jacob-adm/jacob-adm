@@ -1,7 +1,8 @@
 # Replaying the 2026 supply-chain attacks
 
 The suite was tested against five real supply-chain attacks from 2026, covering six package releases and one repository's workflows, and then against 121 attack samples it had not been tuned on, to see whether each tool
-raises a warning on the actual attack and not only on examples written for its tests. This page
+raises a warning on the actual attack and not only on examples written for its tests. Sixteen more
+workflow attack paths from 2026 were replayed in December. This page
 lists what was run, what each tool reported, what it missed, and what was changed as a result.
 
 ## Method
@@ -52,6 +53,34 @@ the first release with the fix.
   compared it one level too high and missed the install scripts. Repacked as `.tgz`, both were
   reported. release-drift 0.2.0 reads that directory from inside `package/`.
 
+## Workflow attacks replayed since
+
+TanStack was the first workflow attack replayed. Sixteen more paths from 2026, in 15 repositories,
+followed on 7 and 22 December 2026. For each one, trust-path read the workflow files at the last
+commit on the default branch before the attack. The list and the path each source describes were
+written down before trust-path ran, and a path counts as reported only when a record names the same
+workflow, the same kind of path and a credential the source names. No attack code was fetched.
+
+| Attacks | Paths | Reported | In part | Missed | Measured with |
+| --- | --- | --- | --- | --- | --- |
+| February to July: hackerbot-claw (7 repositories), Cline (2 paths), elementary-data, asyncapi/generator | 11 | 7 | 1 | 3 | 0.10.1 |
+| 18 to 20 December, fork pull requests: gemini-cli, genesis-world, cybersemics/em, ophis, gcp-metrics-action | 5 | 4 | 1 | 0 | 0.11.0 |
+
+- **February to July.** The three misses were a branch name and a list of file names that passed
+  through a step output, and an AI agent that could write the cache that publish jobs restore. The
+  partial result was an injection that was not linked to a token stored by the checkout step.
+  trust-path 0.11.0 was changed to report all four, so its result on them is not an independent test.
+- **December.** trust-path was not changed for these. For gemini-cli it reports the job and the API
+  key that the attack reached, but names the upstream run's artifact as the way in, not the checkout
+  of the fork's code.
+- **Not every attack succeeded.** Two of the December workflows did not start, one ran a script that
+  stopped on a syntax error, and an agent in the February campaign refused the injected
+  instructions. The path was in the workflow file in each case.
+
+Each repository, commit, source and result is in trust-path's
+[benchmark](https://github.com/jacob-adm/trust-path/blob/main/docs/benchmark.md#incidents), with the
+attacks that could not be replayed and the reason.
+
 ## Held-out test
 
 > **Re-checked.** A later test found that the dataset stores some files as a directory of the same
@@ -87,7 +116,7 @@ not be compared.
 
 ## Checks that keep passing
 
-- trust-path's benchmark runs TanStack/router at `b1c061a`
+- trust-path's benchmark runs TanStack/router at `b1c061a` and the 15 repositories above
   ([benchmark](https://github.com/jacob-adm/trust-path/blob/main/docs/benchmark.md)).
 - release-drift's `tests/test_replays.py` rebuilds each package attack from harmless stand-ins
   with the same shape and asserts the record above.
