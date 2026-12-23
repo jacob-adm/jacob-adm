@@ -64,6 +64,9 @@ TOOLS = {
     "origin-count": ("Tells an agent how many separate sources are behind a set of news pages. "
                      "Republished copies of one report count once.",
                      "origin-count --json --bundle FILE", ["MCP", "JSON", "Offline"]),
+    "local-take": ("Makes short video clips with sound from a prompt or a still image, using a "
+                   "model that runs on your Mac.",
+                   "local-take make --image FILE PROMPT", ["MCP", "JSON", "Local model"]),
     "bug-age": ("Measures how long fixed bugs lived, in commits, days and releases, from git "
                 "history alone. Rust and Python projects.",
                 "pip install bug-age", ["JSON", "metrics"]),
