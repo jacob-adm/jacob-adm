@@ -188,10 +188,11 @@ It checks each device before installing and skips any device the build cannot ru
 
 ## 05 Apps
 
-A desktop app for everyday work.
+A desktop app for everyday work and a web app for learning rhythms.
 
 <p>
 <a href="https://github.com/jacob-adm/promptpro"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/promptpro.svg"><img src="assets/promptpro.svg" alt="PromptPro. Desktop prompt manager for macOS and Linux, with clipboard capture and a browser extension that shares the same local library." width="410"></picture></a>
+<a href="https://github.com/jacob-adm/rhythm-wheel"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/rhythm-wheel.svg"><img src="assets/rhythm-wheel.svg" alt="rhythm-wheel. Web app that shows a rhythm as a circle. Turn the rings until eleven dance rhythms fall into place, hear them and see the steps." width="410"></picture></a>
 </p>
 
 ## 06 Research
@@ -215,7 +216,7 @@ When several agents work on one repository at once, branches pile up quickly, co
 
 Tools for each of these problems already exist, but they are spread across many projects. These tools attempt to fill the gaps that remained, and most of them can be chained together.
 
-Each of these tools was then checked against the tools already available, in a field study. harness-2609, workstation, PromptPro and local-take were not part of it. glassbox came directly out of one, a study of the Sysinternals Suite. The method was documentation, testing, licence compliance and attribution. An early pass that read the Suite binaries was deleted, and nothing in the study depends on it. The [field study](field-study.md) gives the method and findings, and [related tools](related-tools.md) shows other projects alongside these, for comparison.
+Each of these tools was then checked against the tools already available, in a field study. harness-2609, workstation, PromptPro, rhythm-wheel and local-take were not part of it. glassbox came directly out of one, a study of the Sysinternals Suite. The method was documentation, testing, licence compliance and attribution. An early pass that read the Suite binaries was deleted, and nothing in the study depends on it. The [field study](field-study.md) gives the method and findings, and [related tools](related-tools.md) shows other projects alongside these, for comparison.
 
 | Study | What it covers |
 |:--|:--|
@@ -247,7 +248,8 @@ Each of these tools was then checked against the tools already available, in a f
 - **glassbox** runs on macOS and Linux. It reports what a process can reach and enforces no access rule. `glassbox watch --pause` can stop an agent process when a trigger fires, and a sandbox is still what enforces limits.
 - **suite-gate** adds no check of its own. It runs the other tools, so its verdict is only as good as theirs, and its gate covers git-surface, trust-path, release-drift and git-overlap.
 - **pr-merge-audit** builds and tests the open pull requests it tries, so it is too slow to run as a check on each branch. By default it does not try drafts or pull requests that change no test files, and its report lists each one with the reason. Its report repeats only if the project's own tests do.
-- **PromptPro** runs on Apple silicon Macs and x86_64 Linux. The macOS build is not signed by a registered developer or notarized, and the Linux files have been run only in containers.
+- **PromptPro** runs on Apple silicon Macs and x86_64 Linux. The macOS files are signed with a Developer ID certificate and notarized by Apple. The Linux files are not signed and have been run only in containers.
+- **rhythm-wheel** shows simplified beginner steps, and its sounds only suggest the real instruments. Its [sources](https://github.com/jacob-adm/rhythm-wheel/blob/main/SOURCES.md) list which details have no direct source.
 - **workstation** installs packages on Ubuntu 22.04 and 24.04. On a Mac it installs no packages, builds the workstation program with Rust and links the config files.
 - **devdrop** is tested on emulators, simulators and a physical iPhone, not yet on physical Android devices or iPads. It is not on PyPI.
 
