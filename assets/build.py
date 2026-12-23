@@ -153,7 +153,7 @@ STAGES = [
 
 REPO = "https://github.com/jacob-adm/"
 CELL_W, CELL_H, RAIL_H = 172, 32, 66
-ROW_W, CARD_W = 846, 419  # the README column, and half of it less an 8px gutter
+ROW_W, CARD_W = 844, 418  # the 846px README column, less room for an 8px gutter that varies with font size
 WIDE = {"glassbox", "local-take", "studies"}
 WIDE_FROM = 1280  # window width at which the README column reaches ROW_W
 DIVIDER_W = 240
