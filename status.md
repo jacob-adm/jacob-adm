@@ -2,7 +2,7 @@
 
 What each project on the [profile page](https://github.com/jacob-adm) has been tested on, and what it does not do.
 
-- **New.** The nine tools under Versions and install were first published in November 2026 and have been tested on demo and public repositories, and devdrop also on devices.
+- **New.** glassbox, git-surface, git-overlap, trust-path, pr-merge-audit, suite-gate, release-drift, devdrop and bug-age were first published in November 2026 and have been tested on demo and public repositories, and devdrop also on devices.
 - **harness-2609** was first published in December 2026. It has been run on small tasks only, and nothing yet measures how well it solves real ones. AI agents have tested its safety controls and no person has. It runs on macOS only and is not on PyPI.
 - **harness2** is a Google Research project, not one of mine. I contributed the fix on the card, merged in November 2026. It removes a fixed list of variables from the environment and is not a sandbox.
 - **air-sweep** was first published in December 2026. Its positions come from adsb.lol, which allows 500 requests a day without a key, and it lists only the aircraft that receivers feeding that network hear.

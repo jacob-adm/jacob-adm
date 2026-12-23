@@ -38,45 +38,6 @@ Harnesses and environments for running coding agents, and glassbox, which audits
 <a href="https://github.com/google-research/harness2/pull/37"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/harness2.svg"><img src="assets/harness2.svg" alt="harness2. Google Research framework that refines an agent's harness for each task. My pull request removes listed API keys and host tokens from agent subprocesses." width="418"></picture></a>
 </p>
 
-<b>Use it</b>
-
-<details>
-<summary><b>Wire it into an agent harness</b></summary>
-
-Gate the start of an agent on what it could read and where it could plant something that runs later.
-
-```sh
-glassbox reach --strict --json > reach.json && my-agent
-```
-
-The agent starts only when no sensitive location, such as SSH keys or cloud credentials, is readable and no persistence point, such as a shell startup file, can be written or created. Run it inside the agent's sandbox, because an ordinary home directory has writable startup files.
-
-Check what an agent session left behind in launch agents, startup files, git hooks, git config and agent configurations.
-
-```sh
-glassbox persist --repo . --save before.snapshot
-my-agent
-glassbox persist --repo . --since before.snapshot --strict
-```
-
-Before an agent's branch is pushed or merged, the same CI checks run locally. `echo HEAD | git surface main` reports what runs or is trusted, and `trust-path --ref HEAD` checks the workflows on that branch.
-
-</details>
-
-<details>
-<summary><b>Run the workstation</b></summary>
-
-<br>
-
-Clone it first with `git clone https://github.com/jacob-adm/ai-automation-engineer-workstation`, then run the commands from that directory.
-
-- Try it without changing your machine. `./tests/sandbox.sh` opens a throwaway Ubuntu 24.04 container.
-- Use it every day on Ubuntu 22.04 or 24.04, on a PC, a VM, WSL2 or a cloud server.
-- Use it on a headless cloud GPU server with `./install.sh --profile cloud`.
-- Use it on a Mac with `./install.sh --profile minimal`, which installs no packages, builds the workstation program with Rust and links the config files.
-
-</details>
-
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/section/02.svg"><img src="assets/section/02.svg" alt="" width="240"></picture></p>
 
 ## Agentic DevOps
@@ -92,8 +53,6 @@ Gates for repositories where coding agents write the branches, pull requests and
 <a href="https://github.com/jacob-adm/suite-gate"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/suite-gate.svg"><img src="assets/suite-gate.svg" alt="suite-gate. Runs git-surface, trust-path, release-drift and git-overlap on a branch and gives one verdict from versioned rules. Command, GitHub Action or MCP server." width="418"></picture></a>
 </p>
 
-<b>Use it</b>
-
 <details>
 <summary><b>Branch triage pipeline</b> with one list of agent branches through git-surface and git-overlap</summary>
 
@@ -106,6 +65,8 @@ git footprint main < branches | git overlap | git pairmerge --onto main   # whic
 ```
 
 `git pairmerge` needs git 2.43 or later.
+
+Before an agent's branch is pushed or merged, the same CI checks run locally. `echo HEAD | git surface main` reports what runs or is trusted, and `trust-path --ref HEAD` checks the workflows on that branch.
 
 Follow up on what git-surface reports.
 
@@ -144,6 +105,9 @@ The command-line tools run unattended, in a CI job, a git hook or an agent harne
 | Stage | Question | Tool | Install | Version |
 |:--|:--|:--|:--|:--|
 | Before an agent runs | What can this process read, write and reach on this machine? | [glassbox](https://github.com/jacob-adm/glassbox) | `brew install jacob-adm/tap/glassbox` | <a href="https://github.com/jacob-adm/glassbox/releases/latest"><img src="https://img.shields.io/github/v/release/jacob-adm/glassbox?style=flat-square&color=0F6378&label=release" alt="glassbox latest release"></a> |
+| During a task | Which aircraft are near this point right now? | [air-sweep](https://github.com/jacob-adm/air-sweep) | `pip install git+https://github.com/jacob-adm/air-sweep` | <a href="https://github.com/jacob-adm/air-sweep/releases/latest"><img src="https://img.shields.io/github/v/release/jacob-adm/air-sweep?style=flat-square&color=0F6378&label=release" alt="air-sweep latest release"></a> |
+| | How many separate sources are behind these news pages? | [origin-count](https://github.com/jacob-adm/origin-count) | `pip install git+https://github.com/jacob-adm/origin-count` | <a href="https://github.com/jacob-adm/origin-count/releases/latest"><img src="https://img.shields.io/github/v/release/jacob-adm/origin-count?style=flat-square&color=0F6378&label=release" alt="origin-count latest release"></a> |
+| | Can this Mac make a short video clip from a prompt or an image? Run `local-take setup` after installing. | [local-take](https://github.com/jacob-adm/local-take) | `pip install git+https://github.com/jacob-adm/local-take` | <a href="https://github.com/jacob-adm/local-take/releases/latest"><img src="https://img.shields.io/github/v/release/jacob-adm/local-take?style=flat-square&color=0F6378&label=release" alt="local-take latest release"></a> |
 | Branches pile up | Which branches change workflows, hooks, install scripts, lockfiles or hidden content? | [git-surface](https://github.com/jacob-adm/git-surface) | `pip install git-surface` | <a href="https://pypi.org/project/git-surface/"><img src="https://img.shields.io/pypi/v/git-surface?style=flat-square&color=0F6378&label=PyPI" alt="git-surface on PyPI"></a> |
 | | Which branches will conflict with each other, including uncommitted work in worktrees? | [git-overlap](https://github.com/jacob-adm/git-overlap) | `pip install git-overlap` | <a href="https://pypi.org/project/git-overlap/"><img src="https://img.shields.io/pypi/v/git-overlap?style=flat-square&color=0F6378&label=PyPI" alt="git-overlap on PyPI"></a> |
 | Before merge | Can PR titles, issue bodies or fork code reach a secret or publishing token in GitHub Actions? | [trust-path](https://github.com/jacob-adm/trust-path) | `pip install trust-path` | <a href="https://pypi.org/project/trust-path/"><img src="https://img.shields.io/pypi/v/trust-path?style=flat-square&color=0F6378&label=PyPI" alt="trust-path on PyPI"></a> |
@@ -167,21 +131,6 @@ Commands and MCP tools an agent calls during a task.
 <a href="https://github.com/jacob-adm/local-take"><picture><source media="(prefers-color-scheme: dark) and (min-width: 1280px)" srcset="assets/dark/wide/local-take.svg"><source media="(min-width: 1280px) and (prefers-color-scheme: light)" srcset="assets/wide/local-take.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/dark/local-take.svg"><img src="assets/local-take.svg" alt="local-take. Makes short video clips with sound from a prompt or a still image, using a model that runs on your Mac."></picture></a>
 </p>
 
-<b>Use it</b>
-
-<details>
-<summary><b>What each tool does and how to install it</b></summary>
-
-<br>
-
-air-sweep lists the aircraft near a latitude and longitude once and exits, as text, as one JSON object or as an MCP tool. It installs from GitHub with `pip install git+https://github.com/jacob-adm/air-sweep` and is not on PyPI.
-
-An agent that researches a claim often finds one wire report republished on several sites and counts each copy as another confirmation. origin-count takes the text or HTML of the pages the agent has fetched and reports how many separate sources they come from, with the evidence for each match. It runs offline and returns none of the pages' wording, so an instruction hidden in a page cannot reach the agent through it. It installs from GitHub with `pip install git+https://github.com/jacob-adm/origin-count` and is not on PyPI.
-
-local-take makes a short video clip with sound from a description or a still image. The model is LTX-2.5 by Lightricks, downloaded once and run on the Mac itself, so there is no charge for each clip. A clip does not start when memory or disk is short, and a running clip is stopped before the disk is full. It installs from GitHub with `pip install git+https://github.com/jacob-adm/local-take` and is not on PyPI.
-
-</details>
-
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/section/04.svg"><img src="assets/section/04.svg" alt="" width="240"></picture></p>
 
 ## Mobile
@@ -192,22 +141,6 @@ Builds onto every device on the desk at once.
 <a href="https://github.com/jacob-adm/devdrop"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/devdrop.svg"><img src="assets/devdrop.svg" alt="devdrop. Installs one Android or iOS build on every attached phone, tablet, emulator and simulator, and skips any device the build cannot run on, with the reason." width="418"></picture></a><samp> </samp>
 <a href="https://github.com/jacob-adm/devdrop-agent-testers"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/devdrop-agent-testers.svg"><img src="assets/devdrop-agent-testers.svg" alt="devdrop-agent-testers. devdrop and mobile-agent-testers run on the same Android apps, each alone and then together, with every run published." width="418"></picture></a>
 </p>
-
-<b>Use it</b>
-
-<details>
-<summary><b>What devdrop is for</b></summary>
-
-<br>
-
-It checks each device before installing and skips any device the build cannot run on, with the reason, such as minimum SDK or iOS version, CPU architecture, simulator build versus device build, and provisioning profile. It is tested on emulators, simulators and a physical iPhone.
-
-- Use it to try a release candidate on every device on the desk with one command.
-- Use it to boot a set of emulators and simulators, install, launch and collect launch logs.
-- Use it in CI. `--json` and `--junit FILE` report each device's result.
-- Use it with an AI tester. In the [devdrop-agent-testers](https://github.com/jacob-adm/devdrop-agent-testers) study, devdrop's JSON became the bug report that mobile-agent-testers reproduced.
-
-</details>
 
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/section/05.svg"><img src="assets/section/05.svg" alt="" width="240"></picture></p>
 
