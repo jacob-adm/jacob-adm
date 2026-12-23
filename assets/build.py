@@ -82,6 +82,9 @@ TOOLS = {
     "PromptPro": ("Desktop prompt manager for macOS and Linux, with clipboard capture and a browser "
                   "extension that shares the same local library.",
                   "github.com/jacob-adm/promptpro", ["macOS", "Linux", "browser extension"]),
+    "rhythm-wheel": ("Web app that shows a rhythm as a circle. Turn the rings until eleven dance "
+                     "rhythms fall into place, hear them and see the steps.",
+                     "jacob-adm.github.io/rhythm-wheel", ["web app", "offline", "music"]),
     "studies": ("Field study, attack replays, benchmarks and related tools, with the method and "
                 "evidence behind each tool and what it missed.",
                 "field-study.md and replays.md", ["method", "replays", "benchmarks"]),
