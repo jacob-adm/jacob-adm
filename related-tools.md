@@ -128,3 +128,15 @@ corroborate-mcp was not run here, and its row is taken from its README. The two 
 | local-take | Apache-2.0 | One command and MCP server that checks memory and disk before a clip and while it is made |
 
 ltx-video-mac and comfyui-agent-pipeline were not run here, and their rows are taken from their READMEs. The tools are set side by side in local-take's [other tools](https://github.com/jacob-adm/local-take/blob/main/docs/other-tools.md) page.
+
+## Comparing fine-tuning runs: tune-verdict
+
+| Tool | Licence | Approach |
+|:--|:--|:--|
+| [Kiln](https://github.com/Kiln-AI/Kiln) | MIT library, desktop app under its own EULA | Compares evaluation runs item by item and picks no winner when the evidence is weak. Its fine-tuning runs on hosted services |
+| [MLflow](https://github.com/mlflow/mlflow) | Apache-2.0 | An experimental paired comparison of two evaluation runs, with no correction across scorers |
+| [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) | MIT | A standard error per task, and per-item results with `--log_samples` |
+| [Inspect](https://github.com/UKGovernmentBEIS/inspect_ai) | MIT | Standard errors and Wilson intervals per evaluation, and per-item results |
+| tune-verdict | Apache-2.0 | Trains a sweep of runs on a Mac or Linux, compares them item by item with Holm's correction and recommends the cheapest of the tied runs |
+
+None of these were run here, and their rows are taken from their documentation and source, as checked in December 2026. Transformer Lab, Unsloth Studio, LLaMA-Factory, Axolotl, MLX LoRA Studio and H2O LLM Studio train models and chart loss and metrics, and no paired comparison of runs was found in their documentation or source. The tools are set side by side in tune-verdict's [other tools](https://github.com/jacob-adm/tune-verdict/blob/main/docs/other-tools.md) page.
