@@ -113,14 +113,15 @@ def svg(w, h, body):
 
 def card(name, t, wide=False):
     desc, install, chips = TOOLS[name]
-    w, h, max_lines = (ROW_W, 153, 2) if wide else (CARD_W, 172, 3)
+    w, max_lines = (ROW_W, 2) if wide else (CARD_W, 3)
+    lines = wrap(desc, 112 if wide else 54)
+    if len(lines) > max_lines:
+        raise ValueError(f"{name}: description does not fit on {max_lines} lines")
+    h = 115 + 19 * (len(lines) if wide else max_lines)  # cards that share a row are equally tall
     size = min(12, round(356 / (0.61 * len(install)), 1))  # a long command shrinks to fit its box
     b = [f'<rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="10" fill="{t["bg"]}" stroke="{t["border"]}"/>',
          f'<rect x="0.5" y="0.5" width="5" height="{h-1}" rx="2" fill="{t["accent"]}"/>',
          f'<text x="22" y="34" font-family="{MONO}" font-size="17" font-weight="700" fill="{t["text"]}">{escape(name)}</text>']
-    lines = wrap(desc, 112 if wide else 54)
-    if len(lines) > max_lines:
-        raise ValueError(f"{name}: description does not fit on {max_lines} lines")
     for i, line in enumerate(lines):
         b.append(f'<text x="22" y="{60 + i*19}" font-family="{FONT}" font-size="13.5" fill="{t["muted"]}">{escape(line)}</text>')
     b.append(f'<rect x="22" y="{h-62}" width="{w-44}" height="24" rx="5" fill="{t["code"]}"/>')
