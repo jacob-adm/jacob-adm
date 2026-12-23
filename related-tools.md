@@ -117,3 +117,14 @@ air-sweep was written from the idea of termradar and shares no code with it. sky
 | origin-count | Apache-2.0 | Offline command and MCP tool that compares the body text and labels of documents the caller already holds |
 
 corroborate-mcp was not run here, and its row is taken from its README. The two are set side by side in origin-count's [other tools](https://github.com/jacob-adm/origin-count/blob/main/docs/other-tools.md) page.
+
+## Video clips on a Mac: local-take
+
+| Tool | Licence | Approach |
+|:--|:--|:--|
+| [ltx-2-mlx](https://github.com/dgrauet/ltx-2-mlx) | MIT | The engine local-take runs, a command line tool with many more modes |
+| [ltx-video-mac](https://github.com/james-see/ltx-video-mac) | MIT | Mac app with a render queue, several models and a local REST API |
+| [comfyui-agent-pipeline](https://github.com/pinzasai/comfyui-agent-pipeline) | No licence file | MCP server for video through ComfyUI |
+| local-take | Apache-2.0 | One command and MCP server that checks memory and disk before a clip and while it is made |
+
+ltx-video-mac and comfyui-agent-pipeline were not run here, and their rows are taken from their READMEs. The tools are set side by side in local-take's [other tools](https://github.com/jacob-adm/local-take/blob/main/docs/other-tools.md) page.
