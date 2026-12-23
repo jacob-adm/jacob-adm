@@ -71,6 +71,9 @@ TOOLS = {
     "local-take": ("Makes short video clips with sound from a prompt or a still image, using a "
                    "model that runs on your Mac.",
                    "local-take make --image FILE PROMPT", ["MCP", "JSON", "Local model"]),
+    "tune-verdict": ("Fine-tunes small models on a Mac or Linux and says which run scores better "
+                     "on your task beyond the noise, or that the runs are tied.",
+                     "tune-verdict verdict --base FILE RUN_FILE...", ["MCP", "JSON", "MLX", "PyTorch"]),
     "bug-age": ("Measures how long fixed bugs lived, in commits, days and releases, from git "
                 "history alone. Rust and Python projects.",
                 "pip install bug-age", ["JSON", "metrics"]),
@@ -155,7 +158,7 @@ STAGES = [
 REPO = "https://github.com/jacob-adm/"
 CELL_W, CELL_H, RAIL_H = 172, 32, 66
 ROW_W, CARD_W = 844, 418  # the 846px README column, less room for an 8px gutter that varies with font size
-WIDE = {"glassbox", "local-take", "studies"}
+WIDE = {"glassbox", "studies"}
 WIDE_FROM = 1280  # window width at which the README column reaches ROW_W
 DIVIDER_W = 240
 DIVIDERS = ["01", "02", "03", "04", "05", "06", ""]
