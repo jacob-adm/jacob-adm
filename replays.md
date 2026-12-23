@@ -45,6 +45,10 @@ the first release with the fix.
   workflow restored. trust-path 0.6.0 follows a job that runs pull request code through the cache
   to the default-branch jobs that use the same cache step
   ([The Actions cache](https://github.com/jacob-adm/trust-path/blob/main/docs/model.md#the-actions-cache)).
+  Since GitHub made the Actions cache read-only for untrusted runs (26 June 2026), trust-path
+  0.12.0 reports this path only where the workflow lets an untrusted run write the cache. The
+  TanStack/router workflow at `b1c061a` predates that change, so reproduce its path with
+  `--cache-mode-default write`, the mode that matches May.
 - **axios 1.14.1.** The release changed only `package.json`, to add the dependency
   `plain-crypto-js`, whose install script carried the payload. release-drift 0.2.0 reports the
   dependencies a release adds.
