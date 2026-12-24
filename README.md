@@ -14,6 +14,8 @@ Tools for QA, agent harnesses and DevOps toolchains.
 
 When several coding agents work on one repository, their branches collide and sometimes change code that runs or is trusted. These tools check what an agent can reach, what its branches change and what a release adds.
 
+Short demos of the tools are in the [demo library](https://github.com/jacob-adm/demo-library), many with the full terminal session.
+
 <!-- flow:begin -->
 <p>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/flow/rail.svg"><img src="assets/flow/rail.svg" alt="Where each tool runs: Agent starts (glassbox reach); Agent branches (git surface, git overlap); Pull request and CI (trust-path, release-drift, pr-merge-audit, suite-gate); Release (release-drift, devdrop); Afterwards (glassbox persist, bug-age)" width="100%"></picture><br>
