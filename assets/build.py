@@ -77,6 +77,9 @@ TOOLS = {
     "lakehouse-receipts": ("Says whether a failed Databricks run is safe to repair, finds runs that wrote "
                            "rows twice, runs tests there and deploys only what was approved.",
                            "lakehouse-receipts repair RUN_ID", ["Databricks", "Unity Catalog", "JSON"]),
+    "ado-board-agent": ("Runs any coding agent from Azure DevOps Boards cards. One agent takes a card, and "
+                        "the tool closes it only after the pull request is merged.",
+                        "ado-board-agent watch --once", ["Azure DevOps", "GitHub", "JSON"]),
     "bug-age": ("Measures how long fixed bugs lived, in commits, days and releases, from git "
                 "history alone. Rust and Python projects.",
                 "pip install bug-age", ["JSON", "metrics"]),
@@ -161,7 +164,7 @@ STAGES = [
 REPO = "https://github.com/jacob-adm/"
 CELL_W, CELL_H, RAIL_H = 172, 32, 66
 ROW_W, CARD_W = 844, 418  # the 846px README column, less room for an 8px gutter that varies with font size
-WIDE = {"glassbox", "lakehouse-receipts", "studies"}
+WIDE = {"glassbox", "studies"}
 WIDE_FROM = 1280  # window width at which the README column reaches ROW_W
 DIVIDER_W = 240
 DIVIDERS = ["01", "02", "03", "04", "05", "06", ""]

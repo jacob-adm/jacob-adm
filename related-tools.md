@@ -150,3 +150,13 @@ None of these were run here, and their rows are taken from their documentation a
 | lakehouse-receipts | Apache-2.0 | Reads the table history to say whether a failed run is safe to repair, runs a pytest suite as one serverless job, and deploys a saved bundle plan only if nothing differs from what was approved |
 
 Databricks Connect and the bundle commands were run here in December 2026, and what is said of `repair-run` is taken from the documentation. Both comparisons, case by case, are in lakehouse-receipts' [other tools](https://github.com/jacob-adm/lakehouse-receipts/blob/main/docs/other-tools.md) page.
+
+## Coding agents from Azure DevOps cards: ado-board-agent
+
+| Tool | Licence | Approach |
+|:--|:--|:--|
+| [GitHub Copilot with Azure Boards](https://learn.microsoft.com/en-us/azure/devops/boards/github/work-item-integration-github-copilot) | Copilot subscription | A person starts Copilot from the work item, and it opens a draft pull request. Built into Azure Boards, for code on GitHub and not in Azure Repos |
+| [ivan-ado](https://github.com/VassilAtanasov/ivan-ado) | None stated on GitHub | Plugin for Claude Code that takes a card through building, separate review and test agents, documentation, a pipeline and the merge |
+| ado-board-agent | Apache-2.0 | Command that claims a card, starts any agent that reads its task from standard input, runs your checks and opens the pull request. A person merges |
+
+ivan-ado 2.2.4 was run here in December 2026 on the same cards as ado-board-agent at commit 2ee6472, which is older than its 0.1.0 release, twice for each case. Both finished 4 of 4 cards correctly, and neither moved a card to its finished state wrongly in 8 runs. That figure says less for ado-board-agent, because it leaves the merge to a person and none of its cards were merged in this test, while ivan-ado merged and closed its cards. When two sessions were given the same card at the same moment, both sessions of ivan-ado built it in 2 of 2 tries, and ado-board-agent refused the second session. The documentation of ivan-ado describes parallel sessions on different cards, not on the same one. The [results](https://github.com/jacob-adm/ado-board-agent/blob/main/docs/benchmark-results.md) give the details and the limits. The row for GitHub Copilot is taken from the documentation as of November 2026.
