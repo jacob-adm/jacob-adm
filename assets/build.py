@@ -74,6 +74,9 @@ TOOLS = {
     "tune-verdict": ("Fine-tunes small models on a Mac or Linux and says which run scores better "
                      "on your task beyond the noise, or that the runs are tied.",
                      "tune-verdict verdict --base FILE RUN_FILE...", ["MCP", "JSON", "MLX", "PyTorch"]),
+    "lakehouse-receipts": ("Says whether a failed Databricks job run is safe to repair, finds runs that "
+                           "already wrote rows twice, and runs tests on Databricks.",
+                           "lakehouse-receipts repair RUN_ID", ["Databricks", "Unity Catalog", "JSON"]),
     "bug-age": ("Measures how long fixed bugs lived, in commits, days and releases, from git "
                 "history alone. Rust and Python projects.",
                 "pip install bug-age", ["JSON", "metrics"]),
@@ -158,7 +161,7 @@ STAGES = [
 REPO = "https://github.com/jacob-adm/"
 CELL_W, CELL_H, RAIL_H = 172, 32, 66
 ROW_W, CARD_W = 844, 418  # the 846px README column, less room for an 8px gutter that varies with font size
-WIDE = {"glassbox", "studies"}
+WIDE = {"glassbox", "lakehouse-receipts", "studies"}
 WIDE_FROM = 1280  # window width at which the README column reaches ROW_W
 DIVIDER_W = 240
 DIVIDERS = ["01", "02", "03", "04", "05", "06", ""]
