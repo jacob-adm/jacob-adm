@@ -149,4 +149,4 @@ None of these were run here, and their rows are taken from their documentation a
 | [Databricks Connect](https://docs.databricks.com/aws/en/dev-tools/databricks-connect/python/testing) | Databricks licence | Runs tests on your machine and sends only the Spark work to Databricks. Quicker, and works with a debugger |
 | lakehouse-receipts | Apache-2.0 | Reads the table history to say whether a failed run is safe to repair, and runs a pytest suite as one serverless job |
 
-Both were run here in December 2026. The comparison with Databricks Connect, test by test, is in lakehouse-receipts' [other tools](https://github.com/jacob-adm/lakehouse-receipts/blob/main/docs/other-tools.md) page.
+Databricks Connect was run here in December 2026, and the row for `repair-run` is taken from the documentation. The comparison with Databricks Connect, test by test, is in lakehouse-receipts' [other tools](https://github.com/jacob-adm/lakehouse-receipts/blob/main/docs/other-tools.md) page.
