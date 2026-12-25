@@ -145,8 +145,8 @@ None of these were run here, and their rows are taken from their documentation a
 
 | Tool | Licence | Approach |
 |:--|:--|:--|
-| [Databricks CLI](https://github.com/databricks/cli) | Databricks licence | `databricks jobs repair-run` starts the failed tasks of a run again. lakehouse-receipts uses the CLI to sign in and checks the run first |
+| [Databricks CLI](https://github.com/databricks/cli) | Databricks licence | `databricks jobs repair-run` starts the failed tasks of a run again, and `databricks bundle deploy --plan` deploys a saved plan. lakehouse-receipts uses the CLI for both the sign-in and the deployment, and adds the checks before them |
 | [Databricks Connect](https://docs.databricks.com/aws/en/dev-tools/databricks-connect/python/testing) | Databricks licence | Runs tests on your machine and sends only the Spark work to Databricks. Quicker, and works with a debugger |
-| lakehouse-receipts | Apache-2.0 | Reads the table history to say whether a failed run is safe to repair, and runs a pytest suite as one serverless job |
+| lakehouse-receipts | Apache-2.0 | Reads the table history to say whether a failed run is safe to repair, runs a pytest suite as one serverless job, and deploys a saved bundle plan only if nothing differs from what was approved |
 
-Databricks Connect was run here in December 2026, and the row for `repair-run` is taken from the documentation. The comparison with Databricks Connect, test by test, is in lakehouse-receipts' [other tools](https://github.com/jacob-adm/lakehouse-receipts/blob/main/docs/other-tools.md) page.
+Databricks Connect and the bundle commands were run here in December 2026, and what is said of `repair-run` is taken from the documentation. Both comparisons, case by case, are in lakehouse-receipts' [other tools](https://github.com/jacob-adm/lakehouse-receipts/blob/main/docs/other-tools.md) page.

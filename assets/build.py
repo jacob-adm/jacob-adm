@@ -74,8 +74,8 @@ TOOLS = {
     "tune-verdict": ("Fine-tunes small models on a Mac or Linux and says which run scores better "
                      "on your task beyond the noise, or that the runs are tied.",
                      "tune-verdict verdict --base FILE RUN_FILE...", ["MCP", "JSON", "MLX", "PyTorch"]),
-    "lakehouse-receipts": ("Says whether a failed Databricks job run is safe to repair, finds runs that "
-                           "already wrote rows twice, and runs tests on Databricks.",
+    "lakehouse-receipts": ("Says whether a failed Databricks run is safe to repair, finds runs that wrote "
+                           "rows twice, runs tests there and deploys only what was approved.",
                            "lakehouse-receipts repair RUN_ID", ["Databricks", "Unity Catalog", "JSON"]),
     "bug-age": ("Measures how long fixed bugs lived, in commits, days and releases, from git "
                 "history alone. Rust and Python projects.",
