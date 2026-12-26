@@ -31,7 +31,7 @@ THEMES = {
 TOOLS = {
     "homenet": ("Architecture blueprint of homenet, an agent context harness for a human operator, "
                 "with seven diagrams and two recorded demos. Not publicly available.",
-                "homenet-master-blueprint.netlify.app", ["architecture", "diagrams", "video"]),
+                "jacob-adm.github.io/homenet-blueprint", ["architecture", "diagrams", "video"]),
     "glassbox": ("Reports what an agent started from your terminal can read, what it leaves "
                  "behind, and what it does while it runs. macOS and Linux.",
                  "brew install jacob-adm/tap/glassbox", ["gate", "JSON", "Rust"]),
