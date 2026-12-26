@@ -6,10 +6,11 @@ its repository; GitHub shows SVGs as images, so links inside one SVG do nothing.
 Run from the repository root with python3 assets/build.py.
 Writes assets/<name>.svg (light) and assets/dark/<name>.svg (dark), the flow block
 of README.md between its flow:begin and flow:end markers, and the <picture> of each
-card in README.md. The alt text repeats the card's description, and the fixed width
+card in README.md. The alt text repeats the card's text, and the fixed width
 makes the cards stack on a phone instead of shrinking.
 
 Cards named in WIDE fill the row on a wide window and use the normal card elsewhere.
+The card named in FEATURED is highlighted and shows the tools it runs and their verdict.
 Section dividers (assets/section/) hold the space above each heading, because GitHub
 removes custom CSS. They are narrower than a phone, so they never shrink.
 """
@@ -123,7 +124,54 @@ def svg(w, h, body):
             f'viewBox="0 0 {w} {h}">{body}</svg>\n')
 
 
+FEATURED = "suite-gate"
+FEATURED_NOTE = ("The four tools become one check with one answer, and it keeps every finding that led to it. "
+                 "The rules come from the base branch, so a branch cannot loosen them for itself.")
+FEATURED_STEPS = ["git-surface", "trust-path", "release-drift", "git-overlap"]
+FEATURED_VERDICT = "\u2192 pass, warn, fail or error"
+
+
+def featured_card(name, t, wide=False):
+    """The highlighted card: description, note, the tools it runs with their verdict, install, chips."""
+    desc, install, chips = TOOLS[name]
+    w, width = (ROW_W, 112) if wide else (CARD_W, 54)
+    b = [f'<text x="24" y="42" font-family="{MONO}" font-size="23" font-weight="700" fill="{t["accent"]}">{escape(name)}</text>']
+    y = 70
+    for text, color in ((desc, t["text"]), (FEATURED_NOTE, t["muted"])):
+        for line in wrap(text, width):
+            b.append(f'<text x="24" y="{y}" font-family="{FONT}" font-size="13.5" fill="{color}">{escape(line)}</text>')
+            y += 19
+        y += 7
+    x = 24
+    y -= 9
+    for step in FEATURED_STEPS:
+        sw = round(7.3 * len(step)) + 18
+        if x + sw > w - 22:
+            x, y = 24, y + 32
+        b.append(f'<rect x="{x}" y="{y}" width="{sw}" height="26" rx="6" fill="{t["bg"]}" stroke="{t["border"]}"/>')
+        b.append(f'<text x="{x + sw/2}" y="{y+17}" text-anchor="middle" font-family="{MONO}" font-size="12" fill="{t["text"]}">{step}</text>')
+        x += sw + 7
+    if not wide:
+        x, y = 24, y + 32
+    b.append(f'<text x="{x + (6 if wide else 0)}" y="{y+18}" font-family="{FONT}" font-size="14" font-weight="700" fill="{t["accent"]}">{FEATURED_VERDICT}</text>')
+    y += 38
+    b.append(f'<rect x="24" y="{y}" width="{w-48}" height="24" rx="5" fill="{t["bg"]}"/>')
+    b.append(f'<text x="34" y="{y+17}" font-family="{MONO}" font-size="12" fill="{t["text"]}">{escape(install)}</text>')
+    y += 32
+    x = 24
+    for c in chips:
+        cw = 7 * len(c) + 16
+        b.append(f'<rect x="{x}" y="{y}" width="{cw}" height="20" rx="10" fill="{t["bg"]}"/>')
+        b.append(f'<text x="{x + cw/2}" y="{y+14}" text-anchor="middle" font-family="{FONT}" font-size="11.5" font-weight="600" fill="{t["accent"]}">{escape(c)}</text>')
+        x += cw + 6
+    h = y + 34
+    frame = f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="10" fill="{t["chip"]}" stroke="{t["accent"]}" stroke-width="2"/>'
+    return svg(w, h + 8, frame + "".join(b))  # as much space below as between the other rows
+
+
 def card(name, t, wide=False):
+    if name == FEATURED:
+        return featured_card(name, t, wide)
     desc, install, chips = TOOLS[name]
     w, max_lines = (ROW_W, 2) if wide else (CARD_W, 3)
     lines = wrap(desc, 112 if wide else 54)
@@ -167,7 +215,7 @@ STAGES = [
 REPO = "https://github.com/jacob-adm/"
 CELL_W, CELL_H, RAIL_H = 172, 32, 66
 ROW_W, CARD_W = 844, 418  # the 846px README column, less room for an 8px gutter that varies with font size
-WIDE = {"bug-age", "concept-pair-grader", "glassbox", "rhythm-wheel", "studies"}
+WIDE = {"bug-age", "concept-pair-grader", "glassbox", "pr-merge-audit", "rhythm-wheel", "studies", "suite-gate"}
 WIDE_FROM = 1280  # window width at which the README column reaches ROW_W
 DIVIDER_W = 240
 DIVIDERS = ["01", "02", "03", "04", "05", "06", ""]
@@ -223,7 +271,10 @@ def flow_html():
 
 def card_html(name):
     file = f"{name.lower()}.svg"
-    alt = escape(f"{name}. {TOOLS[name][0]}", {'"': "&quot;"})
+    text = f"{name}. {TOOLS[name][0]}"
+    if name == FEATURED:
+        text += f" {FEATURED_NOTE} The verdict is {FEATURED_VERDICT[2:]}."
+    alt = escape(text, {'"': "&quot;"})
     dark, size, wide = "(prefers-color-scheme: dark)", f' width="{CARD_W}"', ""
     if name in WIDE:
         # No width attribute: each file is shown at its own size.
