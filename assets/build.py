@@ -81,8 +81,8 @@ TOOLS = {
                         "the tool closes it only after the pull request is merged.",
                         "ado-board-agent watch --once", ["Azure DevOps", "GitHub", "JSON"]),
     "bug-age": ("Measures how long fixed bugs lived, in commits, days and releases, from git "
-                "history alone. Rust and Python projects.",
-                "pip install bug-age", ["JSON", "metrics"]),
+                "history alone. Rust and Python projects, with an MCP server that reads its reports.",
+                "pip install bug-age", ["MCP", "JSON", "metrics"]),
     "concept-pair-grader": ("Notebook that measures whether independent judges agree with the 38 grades "
                             "of an interdisciplinary assessment. Only AI models have judged so far.",
                             "concept_pair_grader.ipynb", ["notebook", "AI judges", "Krippendorff's alpha"]),
@@ -167,7 +167,7 @@ STAGES = [
 REPO = "https://github.com/jacob-adm/"
 CELL_W, CELL_H, RAIL_H = 172, 32, 66
 ROW_W, CARD_W = 844, 418  # the 846px README column, less room for an 8px gutter that varies with font size
-WIDE = {"glassbox", "rhythm-wheel", "studies"}
+WIDE = {"bug-age", "concept-pair-grader", "glassbox", "rhythm-wheel", "studies"}
 WIDE_FROM = 1280  # window width at which the README column reaches ROW_W
 DIVIDER_W = 240
 DIVIDERS = ["01", "02", "03", "04", "05", "06", ""]
