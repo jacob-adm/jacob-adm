@@ -95,6 +95,9 @@ TOOLS = {
     "PromptPro": ("Desktop prompt manager for macOS and Linux, with clipboard capture and a browser "
                   "extension that shares the same local library.",
                   "github.com/jacob-adm/promptpro", ["macOS", "Linux", "browser extension"]),
+    "raised-panes": ("Skin for iTerm2 on macOS that turns every pane into its own raised card. Light, "
+                     "dark, or the two alternating like an Othello board.",
+                     "panes othello", ["iTerm2", "macOS", "Python"]),
     "rhythm-wheel": ("Web app that shows a rhythm as a circle. Turn the rings until eleven dance "
                      "rhythms fall into place, hear them and see the steps.",
                      "jacob-adm.github.io/rhythm-wheel", ["web app", "offline", "music"]),
@@ -164,7 +167,7 @@ STAGES = [
 REPO = "https://github.com/jacob-adm/"
 CELL_W, CELL_H, RAIL_H = 172, 32, 66
 ROW_W, CARD_W = 844, 418  # the 846px README column, less room for an 8px gutter that varies with font size
-WIDE = {"glassbox", "studies"}
+WIDE = {"glassbox", "rhythm-wheel", "studies"}
 WIDE_FROM = 1280  # window width at which the README column reaches ROW_W
 DIVIDER_W = 240
 DIVIDERS = ["01", "02", "03", "04", "05", "06", ""]
