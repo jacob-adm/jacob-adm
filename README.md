@@ -154,11 +154,12 @@ Builds onto every device on the desk at once.
 
 ## Apps
 
-A desktop app for everyday work and a web app for learning rhythms.
+A prompt manager, a skin for iTerm2 and a web app for learning rhythms.
 
 <p>
 <a href="https://github.com/jacob-adm/promptpro"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/promptpro.svg"><img src="assets/promptpro.svg" alt="PromptPro. Desktop prompt manager for macOS and Linux, with clipboard capture and a browser extension that shares the same local library." width="418"></picture></a><samp> </samp>
-<a href="https://github.com/jacob-adm/rhythm-wheel"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/rhythm-wheel.svg"><img src="assets/rhythm-wheel.svg" alt="rhythm-wheel. Web app that shows a rhythm as a circle. Turn the rings until eleven dance rhythms fall into place, hear them and see the steps." width="418"></picture></a>
+<a href="https://github.com/jacob-adm/raised-panes"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/raised-panes.svg"><img src="assets/raised-panes.svg" alt="raised-panes. Skin for iTerm2 on macOS that turns every pane into its own raised card. Light, dark, or the two alternating like an Othello board." width="418"></picture></a><samp> </samp>
+<a href="https://github.com/jacob-adm/rhythm-wheel"><picture><source media="(prefers-color-scheme: dark) and (min-width: 1280px)" srcset="assets/dark/wide/rhythm-wheel.svg"><source media="(min-width: 1280px) and (prefers-color-scheme: light)" srcset="assets/wide/rhythm-wheel.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/dark/rhythm-wheel.svg"><img src="assets/rhythm-wheel.svg" alt="rhythm-wheel. Web app that shows a rhythm as a circle. Turn the rings until eleven dance rhythms fall into place, hear them and see the steps."></picture></a>
 </p>
 
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/section/06.svg"><img src="assets/section/06.svg" alt="" width="240"></picture></p>
@@ -184,7 +185,7 @@ When several agents work on one repository at once, branches pile up quickly, co
 
 Tools for each of these problems already exist, but they are spread across many projects. These tools attempt to fill the gaps that remained, and most of them can be chained together.
 
-Each of these tools was then checked against the tools already available, in a field study. harness-2609, workstation, PromptPro, rhythm-wheel, local-take, tune-verdict, lakehouse-receipts and ado-board-agent were not part of it. glassbox came directly out of one, a study of the Sysinternals Suite. The method was documentation, testing, licence compliance and attribution. An early pass that read the Suite binaries was deleted, and nothing in the study depends on it. The [field study](field-study.md) gives the method and findings, and [related tools](related-tools.md) shows other projects alongside these, for comparison.
+Each of these tools was then checked against the tools already available, in a field study. harness-2609, workstation, PromptPro, raised-panes, rhythm-wheel, local-take, tune-verdict, lakehouse-receipts and ado-board-agent were not part of it. glassbox came directly out of one, a study of the Sysinternals Suite. The method was documentation, testing, licence compliance and attribution. An early pass that read the Suite binaries was deleted, and nothing in the study depends on it. The [field study](field-study.md) gives the method and findings, and [related tools](related-tools.md) shows other projects alongside these, for comparison.
 
 | Study | What it covers |
 |:--|:--|
