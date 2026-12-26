@@ -199,6 +199,7 @@ Each of these tools was then checked against the tools already available, in a f
 | [How long do bugs live?](https://github.com/jacob-adm/bug-age/blob/main/article/ARTICLE.md) | Bug lifespans in two Rust codebases, every figure checked against the data |
 | [trust-path benchmark](https://github.com/jacob-adm/trust-path/blob/main/docs/benchmark.md) | Pinned public repositories and agent workflows, with the workflow files where trust-path and zizmor report injection |
 | [devdrop and an AI tester](https://github.com/jacob-adm/devdrop-agent-testers/blob/main/docs/results.md) | devdrop and mobile-agent-testers run on the same Android apps, each alone and then together, with every run published, including the ones that did not work |
+| [A Graffiti Future Story](https://jacob-adm.github.io/a-graffiti-future-story/) | A metadata study of my 74 Facebook cover photos from 2012 to 2025, with the caption, motifs, palette and style of each, and the 200 links between them in my comments drawn as a network |
 
 </details>
 
