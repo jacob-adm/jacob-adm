@@ -6,7 +6,7 @@ its repository; GitHub shows SVGs as images, so links inside one SVG do nothing.
 Run from the repository root with python3 assets/build.py.
 Writes assets/<name>.svg (light) and assets/dark/<name>.svg (dark), the flow block
 of README.md between its flow:begin and flow:end markers, and the <picture> of each
-card in README.md. The alt text repeats the card's description, and the fixed width
+card in README.md. The alt text repeats the card's text, and the fixed width
 makes the cards stack on a phone instead of shrinking.
 
 Cards named in WIDE fill the row on a wide window and use the normal card elsewhere.
@@ -125,7 +125,7 @@ def svg(w, h, body):
 
 
 FEATURED = "suite-gate"
-FEATURED_NOTE = ("The four tools become one check with one answer, and every finding stays in the result. "
+FEATURED_NOTE = ("The four tools become one check with one answer, and it keeps every finding that led to it. "
                  "The rules come from the base branch, so a branch cannot loosen them for itself.")
 FEATURED_STEPS = ["git-surface", "trust-path", "release-drift", "git-overlap"]
 FEATURED_VERDICT = "\u2192 pass, warn, fail or error"
@@ -271,7 +271,10 @@ def flow_html():
 
 def card_html(name):
     file = f"{name.lower()}.svg"
-    alt = escape(f"{name}. {TOOLS[name][0]}", {'"': "&quot;"})
+    text = f"{name}. {TOOLS[name][0]}"
+    if name == FEATURED:
+        text += f" {FEATURED_NOTE} The verdict is {FEATURED_VERDICT[2:]}."
+    alt = escape(text, {'"': "&quot;"})
     dark, size, wide = "(prefers-color-scheme: dark)", f' width="{CARD_W}"', ""
     if name in WIDE:
         # No width attribute: each file is shown at its own size.
