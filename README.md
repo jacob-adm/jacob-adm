@@ -2,7 +2,7 @@
 
 <h1>Jacob Adm<br><sub><sub>AI Automation Engineer</sub></sub></h1>
 
-<p><a href="https://www.linkedin.com/in/jacobadm"><img src="https://img.shields.io/badge/LinkedIn-0F6378?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>&nbsp;<a href="https://github.com/jacob-adm/homebrew-tap"><img src="https://img.shields.io/badge/Homebrew-jacob--adm%2Ftap-0F6378?style=flat-square&logo=homebrew&logoColor=white" alt="Homebrew tap"></a></p>
+<p><a href="https://www.linkedin.com/in/jacobadm"><img src="https://img.shields.io/badge/LinkedIn-0F6378?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>&nbsp;<a href="https://huggingface.co/jadm11"><img src="https://img.shields.io/badge/Hugging%20Face-0F6378?style=flat-square&logo=huggingface&logoColor=white" alt="Hugging Face"></a>&nbsp;<a href="https://github.com/jacob-adm/homebrew-tap"><img src="https://img.shields.io/badge/Homebrew-jacob--adm%2Ftap-0F6378?style=flat-square&logo=homebrew&logoColor=white" alt="Homebrew tap"></a></p>
 
 Tools for QA, agent harnesses and DevOps toolchains.
 
@@ -139,6 +139,8 @@ Commands and MCP tools an agent can call.
 <a href="https://github.com/jacob-adm/ado-board-agent"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/ado-board-agent.svg"><img src="assets/ado-board-agent.svg" alt="ado-board-agent. Runs any coding agent from Azure DevOps Boards cards. One agent takes a card, and the tool closes it only after the pull request is merged." width="418"></picture></a><samp> </samp>
 <a href="https://github.com/jacob-adm/bug-age"><picture><source media="(prefers-color-scheme: dark) and (min-width: 1280px)" srcset="assets/dark/wide/bug-age.svg"><source media="(min-width: 1280px) and (prefers-color-scheme: light)" srcset="assets/wide/bug-age.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/dark/bug-age.svg"><img src="assets/bug-age.svg" alt="bug-age. Measures how long fixed bugs lived, in commits, days and releases, from git history alone. Rust and Python projects, with an MCP server that reads its reports."></picture></a>
 </p>
+
+A [LoRA adapter for Gemma 3 270M](https://huggingface.co/jadm11/gemma-3-270m-it-date-rewriting-lora-mlx) and its [dataset](https://huggingface.co/datasets/jadm11/date-rewriting), with 1,400 recorded answers from six tune-verdict runs and the untuned model, are on Hugging Face.
 
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/section/04.svg"><img src="assets/section/04.svg" alt="" width="240"></picture></p>
 
