@@ -10,7 +10,8 @@ card in README.md. The alt text repeats the card's text, and the fixed width
 makes the cards stack on a phone instead of shrinking.
 
 Cards named in WIDE fill the row on a wide window and use the normal card elsewhere.
-The card named in FEATURED is highlighted and shows the tools it runs and their verdict.
+Cards in FEATURED are highlighted and show the parts they join and the result. Cards in
+HIGHLIGHTED are normal cards in the highlight colours.
 Section dividers (assets/section/) hold the space above each heading, because GitHub
 removes custom CSS. They are narrower than a phone, so they never shrink.
 """
@@ -124,27 +125,35 @@ def svg(w, h, body):
             f'viewBox="0 0 {w} {h}">{body}</svg>\n')
 
 
-FEATURED = "suite-gate"
-FEATURED_NOTE = ("The four tools become one check with one answer, and it keeps every finding that led to it. "
-                 "The rules come from the base branch, so a branch cannot loosen them for itself.")
-FEATURED_STEPS = ["git-surface", "trust-path", "release-drift", "git-overlap"]
-FEATURED_VERDICT = "\u2192 pass, warn, fail or error"
+# Highlighted cards with their own note: note, the parts they join, the result, and the result as alt text.
+FEATURED = {
+    "suite-gate": ("The four tools become one check with one answer, and it keeps every finding that led to it. "
+                   "The rules come from the base branch, so a branch cannot loosen them for itself.",
+                   ["git-surface", "trust-path", "release-drift", "git-overlap"], "pass, warn, fail or error",
+                   "The verdict is pass, warn, fail or error."),
+    "PromptPro": ("One shortcut puts a saved prompt into the app or web page you are using. There is no account, and "
+                  "the desktop app opens no network connection.",
+                  ["desktop app", "browser extension", "command line", "MCP server"], "one local library",
+                  "The desktop app, browser extension, command line and MCP server share one local library."),
+}
+HIGHLIGHTED = {"harness-2609", "harness2"}  # the normal card in the highlight colours
 
 
 def featured_card(name, t, wide=False):
-    """The highlighted card: description, note, the tools it runs with their verdict, install, chips."""
+    """The highlighted card: description, note, the parts it joins with their result, install, chips."""
     desc, install, chips = TOOLS[name]
+    note, steps, result, _ = FEATURED[name]
     w, width = (ROW_W, 112) if wide else (CARD_W, 54)
     b = [f'<text x="24" y="42" font-family="{MONO}" font-size="23" font-weight="700" fill="{t["accent"]}">{escape(name)}</text>']
     y = 70
-    for text, color in ((desc, t["text"]), (FEATURED_NOTE, t["muted"])):
+    for text, color in ((desc, t["text"]), (note, t["muted"])):
         for line in wrap(text, width):
             b.append(f'<text x="24" y="{y}" font-family="{FONT}" font-size="13.5" fill="{color}">{escape(line)}</text>')
             y += 19
         y += 7
     x = 24
     y -= 9
-    for step in FEATURED_STEPS:
+    for step in steps:
         sw = round(7.3 * len(step)) + 18
         if x + sw > w - 22:
             x, y = 24, y + 32
@@ -153,7 +162,7 @@ def featured_card(name, t, wide=False):
         x += sw + 7
     if not wide:
         x, y = 24, y + 32
-    b.append(f'<text x="{x + (6 if wide else 0)}" y="{y+18}" font-family="{FONT}" font-size="14" font-weight="700" fill="{t["accent"]}">{FEATURED_VERDICT}</text>')
+    b.append(f'<text x="{x + (6 if wide else 0)}" y="{y+18}" font-family="{FONT}" font-size="14" font-weight="700" fill="{t["accent"]}">\u2192 {result}</text>')
     y += 38
     b.append(f'<rect x="24" y="{y}" width="{w-48}" height="24" rx="5" fill="{t["bg"]}"/>')
     b.append(f'<text x="34" y="{y+17}" font-family="{MONO}" font-size="12" fill="{t["text"]}">{escape(install)}</text>')
@@ -170,7 +179,7 @@ def featured_card(name, t, wide=False):
 
 
 def card(name, t, wide=False):
-    if name == FEATURED:
+    if name in FEATURED:
         return featured_card(name, t, wide)
     desc, install, chips = TOOLS[name]
     w, max_lines = (ROW_W, 2) if wide else (CARD_W, 3)
@@ -179,17 +188,22 @@ def card(name, t, wide=False):
         raise ValueError(f"{name}: description does not fit on {max_lines} lines")
     h = 115 + 19 * (len(lines) if wide else max_lines)  # cards that share a row are equally tall
     size = min(12, round(356 / (0.61 * len(install)), 1))  # a long command shrinks to fit its box
-    b = [f'<rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="10" fill="{t["bg"]}" stroke="{t["border"]}"/>',
-         f'<rect x="0.5" y="0.5" width="5" height="{h-1}" rx="2" fill="{t["accent"]}"/>',
-         f'<text x="22" y="34" font-family="{MONO}" font-size="17" font-weight="700" fill="{t["text"]}">{escape(name)}</text>']
+    title, inner, chip = t["text"], t["code"], t["chip"]
+    frame = (f'<rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="10" fill="{t["bg"]}" stroke="{t["border"]}"/>'
+             f'<rect x="0.5" y="0.5" width="5" height="{h-1}" rx="2" fill="{t["accent"]}"/>')
+    if name in HIGHLIGHTED:
+        title, inner, chip = t["accent"], t["bg"], t["bg"]
+        frame = f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="10" fill="{t["chip"]}" stroke="{t["accent"]}" stroke-width="2"/>'
+    b = [frame,
+         f'<text x="22" y="34" font-family="{MONO}" font-size="17" font-weight="700" fill="{title}">{escape(name)}</text>']
     for i, line in enumerate(lines):
         b.append(f'<text x="22" y="{60 + i*19}" font-family="{FONT}" font-size="13.5" fill="{t["muted"]}">{escape(line)}</text>')
-    b.append(f'<rect x="22" y="{h-62}" width="{w-44}" height="24" rx="5" fill="{t["code"]}"/>')
+    b.append(f'<rect x="22" y="{h-62}" width="{w-44}" height="24" rx="5" fill="{inner}"/>')
     b.append(f'<text x="32" y="{h-45}" font-family="{MONO}" font-size="{size}" fill="{t["text"]}">{escape(install)}</text>')
     x = 22
     for c in chips:
         cw = 7 * len(c) + 16
-        b.append(f'<rect x="{x}" y="{h-30}" width="{cw}" height="20" rx="10" fill="{t["chip"]}"/>')
+        b.append(f'<rect x="{x}" y="{h-30}" width="{cw}" height="20" rx="10" fill="{chip}"/>')
         b.append(f'<text x="{x + cw/2}" y="{h-16}" text-anchor="middle" font-family="{FONT}" font-size="11.5" font-weight="600" fill="{t["accent"]}">{escape(c)}</text>')
         x += cw + 6
     return svg(w, h + 2, "".join(b))  # 2px of space, so rows are as far apart as columns
@@ -215,7 +229,7 @@ STAGES = [
 REPO = "https://github.com/jacob-adm/"
 CELL_W, CELL_H, RAIL_H = 172, 32, 66
 ROW_W, CARD_W = 844, 418  # the 846px README column, less room for an 8px gutter that varies with font size
-WIDE = {"bug-age", "concept-pair-grader", "glassbox", "pr-merge-audit", "rhythm-wheel", "studies", "suite-gate"}
+WIDE = {"bug-age", "concept-pair-grader", "glassbox", "pr-merge-audit", "PromptPro", "studies", "suite-gate"}
 WIDE_FROM = 1280  # window width at which the README column reaches ROW_W
 DIVIDER_W = 240
 DIVIDERS = ["01", "02", "03", "04", "05", "06", ""]
@@ -272,8 +286,8 @@ def flow_html():
 def card_html(name):
     file = f"{name.lower()}.svg"
     text = f"{name}. {TOOLS[name][0]}"
-    if name == FEATURED:
-        text += f" {FEATURED_NOTE} The verdict is {FEATURED_VERDICT[2:]}."
+    if name in FEATURED:
+        text += f" {FEATURED[name][0]} {FEATURED[name][3]}"
     alt = escape(text, {'"': "&quot;"})
     dark, size, wide = "(prefers-color-scheme: dark)", f' width="{CARD_W}"', ""
     if name in WIDE:
@@ -307,7 +321,7 @@ def main():
         for sub in ("wide", "section"):
             (d / sub).mkdir(exist_ok=True)
         for name in WIDE:
-            (d / "wide" / f"{name}.svg").write_text(card(name, t, wide=True))
+            (d / "wide" / f"{name.lower()}.svg").write_text(card(name, t, wide=True))
         for number in DIVIDERS:
             (d / "section" / f"{number or 'plain'}.svg").write_text(divider(number, t))
         f = d / "flow"
