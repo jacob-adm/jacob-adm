@@ -74,7 +74,7 @@ TOOLS = {
                    "model that runs on your Mac.",
                    "local-take make --image FILE PROMPT", ["MCP", "JSON", "Local model"]),
     "tune-verdict": ("Fine-tunes small models on a Mac or Linux and says which run scores better "
-                     "on your task beyond the noise, or that the runs are tied.",
+                     "beyond the noise, and whether a GGUF's chat template changes the score.",
                      "tune-verdict verdict --base FILE RUN_FILE...", ["MCP", "JSON", "MLX", "PyTorch"]),
     "lakehouse-receipts": ("Says whether a failed Databricks run is safe to repair, finds runs that wrote "
                            "rows twice, runs tests there and deploys only what was approved.",
