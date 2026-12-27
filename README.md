@@ -142,6 +142,8 @@ Commands and MCP tools an agent can call.
 
 A [LoRA adapter for Gemma 3 270M](https://huggingface.co/jadm11/gemma-3-270m-it-date-rewriting-lora-mlx) and its [dataset](https://huggingface.co/datasets/jadm11/date-rewriting), with 1,400 recorded answers from six tune-verdict runs and the untuned model, are on Hugging Face.
 
+The comparison in tune-verdict also [runs in the browser](https://huggingface.co/spaces/jadm11/tune-verdict), with nothing to install. The scores stay on the page.
+
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/section/04.svg"><img src="assets/section/04.svg" alt="" width="240"></picture></p>
 
 ## Mobile
@@ -194,11 +196,13 @@ Each of these tools was then checked against the tools already available, in a f
 | [Field study](field-study.md) | Method and findings, with where prior art was found and the gaps that remained |
 | [Tools I did not build](not-built.md) | Ideas that were dropped, with the measurement or the existing tool that decided each one |
 | [Replaying the 2026 attacks](replays.md) | Five real supply-chain attacks from 2026, covering six package releases and one repository's workflows, replayed against trust-path and release-drift, then release-drift against 121 attack samples it had not been tuned on and trust-path against 16 more workflow attack paths, with what each tool reported, what it missed and what was fixed |
+| [Workflows before the attack](https://huggingface.co/datasets/jadm11/workflows-before-attack) | A dataset of the workflow files of 20 projects as they were just before someone attacked them, with the documented way in for each, for testing a security scanner. It gives trust-path's first result on all 21 attacks, misses included |
 | [Related tools](related-tools.md) | Other projects alongside these, with what each covers and how most of them were tested |
 | [Sysinternals Suite study](https://github.com/jacob-adm/glassbox/blob/main/docs/suite-study.md) | All 79 Suite tools, with licence position and which concepts carry over to macOS, Linux and agent tooling |
 | [Feasibility and prior art](https://github.com/jacob-adm/glassbox/blob/main/docs/feasibility.md) | Each glassbox candidate checked against existing projects, with a decision to build, skip or adopt |
 | [Merging and CI for agent workflows](https://github.com/jacob-adm/git-overlap/blob/main/docs/article.md) | Xuchen Yao's article mapped point by point to git-overlap and pr-merge-audit |
 | [How long do bugs live?](https://github.com/jacob-adm/bug-age/blob/main/article/ARTICLE.md) | Bug lifespans in two Rust codebases, every figure checked against the data |
+| [Bug lifetimes](https://huggingface.co/datasets/jadm11/bug-lifetimes) | A dataset of 700 bug fixes from requests, flask, tokenizers and rust-sdk, 479 of them with an estimate of how long the bug was in the code, measured with bug-age |
 | [trust-path benchmark](https://github.com/jacob-adm/trust-path/blob/main/docs/benchmark.md) | Pinned public repositories and agent workflows, with the workflow files where trust-path and zizmor report injection |
 | [devdrop and an AI tester](https://github.com/jacob-adm/devdrop-agent-testers/blob/main/docs/results.md) | devdrop and mobile-agent-testers run on the same Android apps, each alone and then together, with every run published, including the ones that did not work |
 | [A Graffiti Future Story](https://jacob-adm.github.io/a-graffiti-future-story/) | A metadata study of my 74 Facebook cover photos from 2012 to 2025, with the date, motifs, palette and style of each, and the 200 links between them in my comments drawn as a network |
