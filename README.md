@@ -35,13 +35,9 @@ Harnesses and environments for running coding agents, and glassbox, which audits
 <p>
 <a href="https://github.com/jacob-adm/harness-2609"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/harness-2609.svg"><img src="assets/harness-2609.svg" alt="harness-2609. Coding agent harness built from the 18 recommendations of arXiv 2609.00006, each traced to a test, four with a stated deviation. Independent and unofficial." width="418"></picture></a><samp> </samp>
 <a href="https://github.com/google-research/harness2/pull/37"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/harness2.svg"><img src="assets/harness2.svg" alt="harness2. Google Research framework that refines an agent's harness for each task. My pull request removes listed API keys and host tokens from agent subprocesses." width="418"></picture></a><samp> </samp>
-<a href="https://github.com/jacob-adm/glassbox"><picture><source media="(prefers-color-scheme: dark) and (min-width: 1280px)" srcset="assets/dark/wide/glassbox.svg"><source media="(min-width: 1280px) and (prefers-color-scheme: light)" srcset="assets/wide/glassbox.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/dark/glassbox.svg"><img src="assets/glassbox.svg" alt="glassbox. Reports what an agent started from your terminal can read, what it leaves behind, and what it does while it runs. macOS and Linux."></picture></a><samp> </samp>
 </p>
 
-<!-- install glassbox -->
-```sh
-brew install jacob-adm/tap/glassbox
-```
+<table><tr><td><a href="https://github.com/jacob-adm/glassbox"><picture><source media="(prefers-color-scheme: dark) and (min-width: 1280px)" srcset="assets/dark/wide/glassbox.svg"><source media="(min-width: 1280px) and (prefers-color-scheme: light)" srcset="assets/wide/glassbox.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/dark/glassbox.svg"><img src="assets/glassbox.svg" alt="glassbox. Reports what an agent started from your terminal can read, what it leaves behind, and what it does while it runs. macOS and Linux."></picture></a><br><code>brew install jacob-adm/tap/glassbox</code><br><picture><source media="(prefers-color-scheme: dark) and (min-width: 1280px)" srcset="assets/dark/wide/glassbox-chips.svg"><source media="(min-width: 1280px) and (prefers-color-scheme: light)" srcset="assets/wide/glassbox-chips.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/dark/glassbox-chips.svg"><img src="assets/glassbox-chips.svg" alt=""></picture></td></tr></table>
 
 <p>
 <a href="https://jacob-adm.github.io/homenet-blueprint/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/homenet.svg"><img src="assets/homenet.svg" alt="homenet. Architecture blueprint of homenet, an agent context harness for a human operator, with seven diagrams and two recorded demos. Not publicly available." width="418"></picture></a><samp> </samp>
@@ -54,53 +50,17 @@ brew install jacob-adm/tap/glassbox
 
 Gates for repositories where coding agents write the branches, pull requests and dependency changes.
 
-<p>
-<a href="https://github.com/jacob-adm/suite-gate"><picture><source media="(prefers-color-scheme: dark) and (min-width: 1280px)" srcset="assets/dark/wide/suite-gate.svg"><source media="(min-width: 1280px) and (prefers-color-scheme: light)" srcset="assets/wide/suite-gate.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/dark/suite-gate.svg"><img src="assets/suite-gate.svg" alt="suite-gate. Runs git-surface, trust-path, release-drift and git-overlap on a branch and gives one verdict from versioned rules. Command, GitHub Action or MCP server. The four tools become one check with one answer, and it keeps every finding that led to it. The rules come from the base branch, so a branch cannot loosen them for itself. The verdict is pass, warn, fail or error."></picture></a><samp> </samp>
-</p>
+<table><tr><td><a href="https://github.com/jacob-adm/suite-gate"><picture><source media="(prefers-color-scheme: dark) and (min-width: 1280px)" srcset="assets/dark/wide/suite-gate.svg"><source media="(min-width: 1280px) and (prefers-color-scheme: light)" srcset="assets/wide/suite-gate.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/dark/suite-gate.svg"><img src="assets/suite-gate.svg" alt="suite-gate. Runs git-surface, trust-path, release-drift and git-overlap on a branch and gives one verdict from versioned rules. Command, GitHub Action or MCP server. The four tools become one check with one answer, and it keeps every finding that led to it. The rules come from the base branch, so a branch cannot loosen them for itself. The verdict is pass, warn, fail or error."></picture></a><br><code>pip install suite-gate</code><br><picture><source media="(prefers-color-scheme: dark) and (min-width: 1280px)" srcset="assets/dark/wide/suite-gate-chips.svg"><source media="(min-width: 1280px) and (prefers-color-scheme: light)" srcset="assets/wide/suite-gate-chips.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/dark/suite-gate-chips.svg"><img src="assets/suite-gate-chips.svg" alt=""></picture></td></tr></table>
 
-<!-- install suite-gate -->
-```sh
-pip install suite-gate
-```
+<table align="left"><tr><td><a href="https://github.com/jacob-adm/git-surface"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/git-surface.svg"><img src="assets/git-surface.svg" alt="git-surface. Flags agent branches that change what runs or is trusted, such as CLAUDE.md, AGENTS.md, .mcp.json, hooks, workflows and lockfiles." width="390"></picture></a><br><code>pip install git-surface</code><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/git-surface-chips.svg"><img src="assets/git-surface-chips.svg" alt="" width="390"></picture></td></tr></table>
+<table align="right"><tr><td><a href="https://github.com/jacob-adm/git-overlap"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/git-overlap.svg"><img src="assets/git-overlap.svg" alt="git-overlap. Shows which parallel agent branches will conflict before any merge, including uncommitted work in agent worktrees." width="390"></picture></a><br><code>pip install git-overlap</code><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/git-overlap-chips.svg"><img src="assets/git-overlap-chips.svg" alt="" width="390"></picture></td></tr></table>
+<br clear="all">
 
-<p>
-<a href="https://github.com/jacob-adm/git-surface"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/git-surface.svg"><img src="assets/git-surface.svg" alt="git-surface. Flags agent branches that change what runs or is trusted, such as CLAUDE.md, AGENTS.md, .mcp.json, hooks, workflows and lockfiles." width="418"></picture></a><samp> </samp>
-<a href="https://github.com/jacob-adm/git-overlap"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/git-overlap.svg"><img src="assets/git-overlap.svg" alt="git-overlap. Shows which parallel agent branches will conflict before any merge, including uncommitted work in agent worktrees." width="418"></picture></a><samp> </samp>
-</p>
+<table align="left"><tr><td><a href="https://github.com/jacob-adm/trust-path"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/trust-path.svg"><img src="assets/trust-path.svg" alt="trust-path. Finds where issue or pull request text, or fork code, can reach a secret, a publishing token, a write permission or an AI agent action in GitHub Actions." width="390"></picture></a><br><code>pip install trust-path</code><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/trust-path-chips.svg"><img src="assets/trust-path-chips.svg" alt="" width="390"></picture></td></tr></table>
+<table align="right"><tr><td><a href="https://github.com/jacob-adm/release-drift"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/release-drift.svg"><img src="assets/release-drift.svg" alt="release-drift. Compares each package a lockfile change upgrades, so an agent's dependency bump shows the new code that runs at install or startup." width="390"></picture></a><br><code>pip install release-drift</code><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/release-drift-chips.svg"><img src="assets/release-drift-chips.svg" alt="" width="390"></picture></td></tr></table>
+<br clear="all">
 
-<!-- install git-surface -->
-```sh
-pip install git-surface
-```
-
-<!-- install git-overlap -->
-```sh
-pip install git-overlap
-```
-
-<p>
-<a href="https://github.com/jacob-adm/trust-path"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/trust-path.svg"><img src="assets/trust-path.svg" alt="trust-path. Finds where issue or pull request text, or fork code, can reach a secret, a publishing token, a write permission or an AI agent action in GitHub Actions." width="418"></picture></a><samp> </samp>
-<a href="https://github.com/jacob-adm/release-drift"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/release-drift.svg"><img src="assets/release-drift.svg" alt="release-drift. Compares each package a lockfile change upgrades, so an agent's dependency bump shows the new code that runs at install or startup." width="418"></picture></a><samp> </samp>
-</p>
-
-<!-- install trust-path -->
-```sh
-pip install trust-path
-```
-
-<!-- install release-drift -->
-```sh
-pip install release-drift
-```
-
-<p>
-<a href="https://github.com/jacob-adm/pr-merge-audit"><picture><source media="(prefers-color-scheme: dark) and (min-width: 1280px)" srcset="assets/dark/wide/pr-merge-audit.svg"><source media="(min-width: 1280px) and (prefers-color-scheme: light)" srcset="assets/wide/pr-merge-audit.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/dark/pr-merge-audit.svg"><img src="assets/pr-merge-audit.svg" alt="pr-merge-audit. Merge-tests a batch of agent pull requests together and shows which combine, which conflict, which break tests and which were not tried."></picture></a>
-</p>
-
-<!-- install pr-merge-audit -->
-```sh
-pip install pr-merge-audit
-```
+<table><tr><td><a href="https://github.com/jacob-adm/pr-merge-audit"><picture><source media="(prefers-color-scheme: dark) and (min-width: 1280px)" srcset="assets/dark/wide/pr-merge-audit.svg"><source media="(min-width: 1280px) and (prefers-color-scheme: light)" srcset="assets/wide/pr-merge-audit.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/dark/pr-merge-audit.svg"><img src="assets/pr-merge-audit.svg" alt="pr-merge-audit. Merge-tests a batch of agent pull requests together and shows which combine, which conflict, which break tests and which were not tried."></picture></a><br><code>pip install pr-merge-audit</code><br><picture><source media="(prefers-color-scheme: dark) and (min-width: 1280px)" srcset="assets/dark/wide/pr-merge-audit-chips.svg"><source media="(min-width: 1280px) and (prefers-color-scheme: light)" srcset="assets/wide/pr-merge-audit-chips.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/dark/pr-merge-audit-chips.svg"><img src="assets/pr-merge-audit-chips.svg" alt=""></picture></td></tr></table>
 
 <details>
 <summary><b>Branch triage pipeline</b> with one list of agent branches through git-surface and git-overlap</summary>
@@ -184,13 +144,9 @@ Commands and MCP tools an agent can call.
 <a href="https://github.com/jacob-adm/tune-verdict"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/tune-verdict.svg"><img src="assets/tune-verdict.svg" alt="tune-verdict. Fine-tunes small models on a Mac or Linux and says which run scores better beyond the noise, and whether a GGUF's chat template changes the score." width="418"></picture></a><samp> </samp>
 <a href="https://github.com/jacob-adm/lakehouse-receipts"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/lakehouse-receipts.svg"><img src="assets/lakehouse-receipts.svg" alt="lakehouse-receipts. Says whether a failed Databricks run is safe to repair, finds runs that wrote rows twice, runs tests there and deploys only what was approved." width="418"></picture></a><samp> </samp>
 <a href="https://github.com/jacob-adm/ado-board-agent"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/ado-board-agent.svg"><img src="assets/ado-board-agent.svg" alt="ado-board-agent. Runs any coding agent from Azure DevOps Boards cards. One agent takes a card, and the tool closes it only after the pull request is merged." width="418"></picture></a><samp> </samp>
-<a href="https://github.com/jacob-adm/bug-age"><picture><source media="(prefers-color-scheme: dark) and (min-width: 1280px)" srcset="assets/dark/wide/bug-age.svg"><source media="(min-width: 1280px) and (prefers-color-scheme: light)" srcset="assets/wide/bug-age.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/dark/bug-age.svg"><img src="assets/bug-age.svg" alt="bug-age. Measures how long fixed bugs lived, in commits, days and releases, from git history alone. Rust and Python projects, with an MCP server that reads its reports."></picture></a>
 </p>
 
-<!-- install bug-age -->
-```sh
-pip install bug-age
-```
+<table><tr><td><a href="https://github.com/jacob-adm/bug-age"><picture><source media="(prefers-color-scheme: dark) and (min-width: 1280px)" srcset="assets/dark/wide/bug-age.svg"><source media="(min-width: 1280px) and (prefers-color-scheme: light)" srcset="assets/wide/bug-age.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/dark/bug-age.svg"><img src="assets/bug-age.svg" alt="bug-age. Measures how long fixed bugs lived, in commits, days and releases, from git history alone. Rust and Python projects, with an MCP server that reads its reports."></picture></a><br><code>pip install bug-age</code><br><picture><source media="(prefers-color-scheme: dark) and (min-width: 1280px)" srcset="assets/dark/wide/bug-age-chips.svg"><source media="(min-width: 1280px) and (prefers-color-scheme: light)" srcset="assets/wide/bug-age-chips.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/dark/bug-age-chips.svg"><img src="assets/bug-age-chips.svg" alt=""></picture></td></tr></table>
 
 A [LoRA adapter for Gemma 3 270M](https://huggingface.co/jadm11/gemma-3-270m-it-date-rewriting-lora-mlx) and its [dataset](https://huggingface.co/datasets/jadm11/date-rewriting), with 1,400 recorded answers from six tune-verdict runs and the untuned model, are on Hugging Face.
 
@@ -202,15 +158,9 @@ The comparison in tune-verdict also [runs in the browser](https://huggingface.co
 
 Builds onto every device on the desk at once.
 
-<p>
-<a href="https://github.com/jacob-adm/devdrop"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/devdrop.svg"><img src="assets/devdrop.svg" alt="devdrop. Installs one Android or iOS build on every attached phone, tablet, emulator and simulator, and skips any device the build cannot run on, with the reason." width="418"></picture></a><samp> </samp>
-<a href="https://github.com/jacob-adm/devdrop-agent-testers"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/devdrop-agent-testers.svg"><img src="assets/devdrop-agent-testers.svg" alt="devdrop-agent-testers. devdrop and mobile-agent-testers run on the same Android apps, each alone and then together, with every run published." width="418"></picture></a>
-</p>
-
-<!-- install devdrop -->
-```sh
-pip install git+https://github.com/jacob-adm/devdrop
-```
+<table align="left"><tr><td><a href="https://github.com/jacob-adm/devdrop"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/devdrop.svg"><img src="assets/devdrop.svg" alt="devdrop. Installs one Android or iOS build on every attached phone, tablet, emulator and simulator, and skips any device the build cannot run on, with the reason." width="390"></picture></a><br><code>pip install git+https://github.com/jacob-adm/devdrop</code><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/devdrop-chips.svg"><img src="assets/devdrop-chips.svg" alt="" width="390"></picture></td></tr></table>
+<table align="right"><tr><td><a href="https://github.com/jacob-adm/devdrop-agent-testers"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/devdrop-agent-testers.svg"><img src="assets/devdrop-agent-testers.svg" alt="devdrop-agent-testers. devdrop and mobile-agent-testers run on the same Android apps, each alone and then together, with every run published." width="390"></picture></a><br><code>github.com/jacob-adm/devdrop-agent-testers</code><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/devdrop-agent-testers-chips.svg"><img src="assets/devdrop-agent-testers-chips.svg" alt="" width="390"></picture></td></tr></table>
+<br clear="all">
 
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/section/05.svg"><img src="assets/section/05.svg" alt="" width="240"></picture></p>
 

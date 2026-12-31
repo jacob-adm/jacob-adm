@@ -6,10 +6,12 @@ its repository; GitHub shows SVGs as images, so links inside one SVG do nothing.
 Run from the repository root with python3 assets/build.py.
 Writes assets/<name>.svg (light) and assets/dark/<name>.svg (dark), the flow block
 of README.md between its flow:begin and flow:end markers, and the <picture> of each
-card in README.md. Each card whose command is a pip or brew install also gets that command
-as text in a code block below its row, because text in an image cannot be selected. GitHub
-adds a copy button to the block. The alt text repeats the card's text, and the fixed width
+card in README.md. The alt text repeats the card's text, and the fixed width
 makes the cards stack on a phone instead of shrinking.
+
+Text in an image cannot be selected, so a card that shows an install command is a table with
+the command as text between two images, the description (<name>.svg) and the chips
+(<name>-chips.svg). Two such cards in a row float left and right, so they stack on a phone.
 
 Cards named in WIDE fill the row on a wide window and use the normal card elsewhere.
 Cards in FEATURED are highlighted and show the parts they join and the result. Cards in
@@ -180,6 +182,56 @@ def featured_card(name, t, wide=False):
     return svg(w, h + 8, frame + "".join(b))  # as much space below as between the other rows
 
 
+def is_split(name):
+    """Cards with an install command, and the one that shares a row with such a card."""
+    return TOOLS[name][1].startswith(("pip install ", "brew install ")) or name == "devdrop-agent-testers"
+
+
+def split_card(name, t, wide=False):
+    """The two images of a card whose command is text: the description and the chips."""
+    desc, _, chips = TOOLS[name]
+    w, max_lines, width = (ROW_W - CELL_PAD, 2, 108) if wide else (CARD_W - CELL_PAD, 3, 54)
+    lines = wrap(desc, width)
+    if len(lines) > max_lines:
+        raise ValueError(f"{name}: description does not fit on {max_lines} lines")
+    featured = name in FEATURED
+    left, y = (16, 34) if featured else (0, 22)
+    b = [f'<text x="{left}" y="{y}" font-family="{MONO}" font-size="{23 if featured else 17}" font-weight="700" fill="{t["accent"] if featured else t["text"]}">{escape(name)}</text>']
+    y += 26
+    blocks = [(lines, t["text"] if featured else t["muted"])]
+    if featured:
+        blocks.append((wrap(FEATURED[name][0], width - 4), t["muted"]))
+    for block, color in blocks:
+        for line in block:
+            b.append(f'<text x="{left}" y="{y}" font-family="{FONT}" font-size="13.5" fill="{color}">{escape(line)}</text>')
+            y += 19
+        y += 7
+    if featured:
+        x, y = left, y - 9
+        for step in FEATURED[name][1]:
+            sw = round(7.3 * len(step)) + 18
+            if x + sw > w - 14:
+                x, y = left, y + 32
+            b.append(f'<rect x="{x}" y="{y}" width="{sw}" height="26" rx="6" fill="{t["bg"]}" stroke="{t["border"]}"/>')
+            b.append(f'<text x="{x + sw/2}" y="{y+17}" text-anchor="middle" font-family="{MONO}" font-size="12" fill="{t["text"]}">{step}</text>')
+            x += sw + 7
+        if not wide:
+            x, y = left, y + 32
+        b.append(f'<text x="{x + (6 if wide else 0)}" y="{y+18}" font-family="{FONT}" font-size="14" font-weight="700" fill="{t["accent"]}">\u2192 {FEATURED[name][2]}</text>')
+        h = y + 42
+        b.insert(0, f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="8" fill="{t["chip"]}" stroke="{t["accent"]}" stroke-width="2"/>')
+        head = svg(w, h + 8, "".join(b))
+    else:
+        head = svg(w, 42 + 19 * (len(lines) if wide else max_lines), "".join(b))  # cards that share a row are equally tall
+    x, b = 0, []
+    for c in chips:
+        cw = 7 * len(c) + 16
+        b.append(f'<rect x="{x}" y="6" width="{cw}" height="20" rx="10" fill="{t["chip"]}"/>')
+        b.append(f'<text x="{x + cw/2}" y="20" text-anchor="middle" font-family="{FONT}" font-size="11.5" font-weight="600" fill="{t["accent"]}">{escape(c)}</text>')
+        x += cw + 6
+    return head, svg(w, 28, "".join(b))
+
+
 def card(name, t, wide=False):
     if name in FEATURED:
         return featured_card(name, t, wide)
@@ -232,6 +284,7 @@ REPO = "https://github.com/jacob-adm/"
 CELL_W, CELL_H, RAIL_H = 172, 32, 66
 ROW_W, CARD_W = 844, 418  # the 846px README column, less room for an 8px gutter that varies with font size
 WIDE = {"bug-age", "concept-pair-grader", "glassbox", "pr-merge-audit", "PromptPro", "studies", "suite-gate"}
+CELL_PAD = 28  # the space and border GitHub puts around the content of a table cell
 WIDE_FROM = 1280  # window width at which the README column reaches ROW_W
 DIVIDER_W = 240
 DIVIDERS = ["01", "02", "03", "04", "05", "06", ""]
@@ -285,13 +338,8 @@ def flow_html():
     return "<p>\n" + "<br>\n".join(rows) + "\n</p>"
 
 
-def card_html(name):
-    file = f"{name.lower()}.svg"
-    text = f"{name}. {TOOLS[name][0]}"
-    if name in FEATURED:
-        text += f" {FEATURED[name][0]} {FEATURED[name][3]}"
-    alt = escape(text, {'"': "&quot;"})
-    dark, size, wide = "(prefers-color-scheme: dark)", f' width="{CARD_W}"', ""
+def card_picture(name, file, alt, width):
+    dark, size, wide = "(prefers-color-scheme: dark)", f' width="{width}"', ""
     if name in WIDE:
         # No width attribute: each file is shown at its own size.
         big, size = f"(min-width: {WIDE_FROM}px)", ""
@@ -301,9 +349,18 @@ def card_html(name):
             f'<img src="assets/{file}" alt="{alt}"{size}></picture>')
 
 
-def install_html(name):
-    """The card's install command as text, in the code block GitHub gives a copy button."""
-    return f"<!-- install {name} -->\n```sh\n{TOOLS[name][1]}\n```"
+def card_html(name):
+    text = f"{name}. {TOOLS[name][0]}"
+    if name in FEATURED:
+        text += f" {FEATURED[name][0]} {FEATURED[name][3]}"
+    return card_picture(name, f"{name.lower()}.svg", escape(text, {'"': "&quot;"}),
+                        CARD_W - CELL_PAD if is_split(name) else CARD_W)
+
+
+def command_html(name):
+    """The command as text and the chips, which follow the description in a split card."""
+    chips = card_picture(name, f"{name.lower()}-chips.svg", "", CARD_W - CELL_PAD)
+    return f"<br><code>{escape(TOOLS[name][1])}</code><br>{chips}</td>"
 
 
 def write_readme():
@@ -316,11 +373,21 @@ def write_readme():
                        lambda _: card_html(name), s)
         if n != 1:
             raise ValueError(f"{name}: {n} cards in README.md")
-        installs = TOOLS[name][1].startswith(("pip install ", "brew install "))
-        s, n = re.subn(rf"<!-- install {re.escape(name)} -->\n```sh\n[^\n]*\n```", lambda _: install_html(name), s)
-        if n != installs:
-            raise ValueError(f"{name}: {n} install blocks in README.md, expected {int(installs)}")
+        if is_split(name):
+            s, n = re.subn(rf'(<img src="assets/{name.lower()}\.svg"[^>]*></picture></a>)<br><code>.*?</td>',
+                           lambda m: m[1] + command_html(name), s)
+            if n != 1:
+                raise ValueError(f"{name}: {n} commands in README.md")
     readme.write_text(s)
+
+
+def write_card(folder, name, t, wide=False):
+    if is_split(name):
+        head, chips = split_card(name, t, wide)
+        (folder / f"{name.lower()}.svg").write_text(head)
+        (folder / f"{name.lower()}-chips.svg").write_text(chips)
+    else:
+        (folder / f"{name.lower()}.svg").write_text(card(name, t, wide))
 
 
 def main():
@@ -328,11 +395,11 @@ def main():
         d = OUT if theme == "light" else OUT / "dark"
         d.mkdir(exist_ok=True)
         for name in TOOLS:
-            (d / f"{name.lower()}.svg").write_text(card(name, t))
+            write_card(d, name, t)
         for sub in ("wide", "section"):
             (d / sub).mkdir(exist_ok=True)
         for name in WIDE:
-            (d / "wide" / f"{name.lower()}.svg").write_text(card(name, t, wide=True))
+            write_card(d / "wide", name, t, wide=True)
         for number in DIVIDERS:
             (d / "section" / f"{number or 'plain'}.svg").write_text(divider(number, t))
         f = d / "flow"
