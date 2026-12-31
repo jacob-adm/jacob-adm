@@ -6,7 +6,9 @@ its repository; GitHub shows SVGs as images, so links inside one SVG do nothing.
 Run from the repository root with python3 assets/build.py.
 Writes assets/<name>.svg (light) and assets/dark/<name>.svg (dark), the flow block
 of README.md between its flow:begin and flow:end markers, and the <picture> of each
-card in README.md. The alt text repeats the card's text, and the fixed width
+card in README.md. Each card whose command is a pip or brew install also gets that command
+as text in a code block below its row, because text in an image cannot be selected. GitHub
+adds a copy button to the block. The alt text repeats the card's text, and the fixed width
 makes the cards stack on a phone instead of shrinking.
 
 Cards named in WIDE fill the row on a wide window and use the normal card elsewhere.
@@ -299,6 +301,11 @@ def card_html(name):
             f'<img src="assets/{file}" alt="{alt}"{size}></picture>')
 
 
+def install_html(name):
+    """The card's install command as text, in the code block GitHub gives a copy button."""
+    return f"<!-- install {name} -->\n```sh\n{TOOLS[name][1]}\n```"
+
+
 def write_readme():
     readme = OUT.parent / "README.md"
     s = readme.read_text()
@@ -309,6 +316,10 @@ def write_readme():
                        lambda _: card_html(name), s)
         if n != 1:
             raise ValueError(f"{name}: {n} cards in README.md")
+        installs = TOOLS[name][1].startswith(("pip install ", "brew install "))
+        s, n = re.subn(rf"<!-- install {re.escape(name)} -->\n```sh\n[^\n]*\n```", lambda _: install_html(name), s)
+        if n != installs:
+            raise ValueError(f"{name}: {n} install blocks in README.md, expected {int(installs)}")
     readme.write_text(s)
 
 
