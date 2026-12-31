@@ -11,7 +11,8 @@ makes the cards stack on a phone instead of shrinking.
 
 Text in an image cannot be selected, so a card is a table with its command as text between
 two images, the description (<name>.svg) and the chips (<name>-chips.svg). Two cards in a
-row float left and right, so they stack on a phone. A card shows its install command, or the
+row both float left, so they stack at the left edge when the window is too narrow. The empty
+image between them is the gap, which GitHub pads to 20px. A card shows its install command, or the
 address of a page when one command does not install it.
 
 Cards named in WIDE fill the row on a wide window and use the normal card elsewhere.
@@ -213,7 +214,7 @@ STAGES = [
 
 REPO = "https://github.com/jacob-adm/"
 CELL_W, CELL_H, RAIL_H = 172, 32, 66
-ROW_W, CARD_W = 844, 418  # the 846px README column, less room for an 8px gutter that varies with font size
+ROW_W, CARD_W = 844, 411  # inside the 846px README column, two cards with their borders and a 20px gap
 WIDE = {"bug-age", "concept-pair-grader", "glassbox", "pr-merge-audit", "PromptPro", "studies", "suite-gate"}
 ONE_LINE = {"harness2", "homenet", "devdrop-agent-testers", "rhythm-wheel"}  # their neighbour's command takes two lines
 CELL_PAD = 28  # the space and border GitHub puts around the content of a table cell
@@ -334,6 +335,7 @@ def main():
         f.mkdir(exist_ok=True)
         (f / "rail.svg").write_text(rail(t))
         (f / "blank.svg").write_text(svg(CELL_W, CELL_H, ""))
+        (f / "gap.svg").write_text(svg(1, 1, ""))
         for tool in {tool for _, tools in STAGES for tool in tools}:
             (f / f"{slug(tool)}.svg").write_text(chip(tool, t))
     write_readme()
