@@ -9,13 +9,14 @@ of README.md between its flow:begin and flow:end markers, and the <picture> of e
 card in README.md. The alt text repeats the card's text, and the fixed width
 makes the cards stack on a phone instead of shrinking.
 
-Text in an image cannot be selected, so a card that shows an install command is a table with
-the command as text between two images, the description (<name>.svg) and the chips
-(<name>-chips.svg). Two such cards in a row float left and right, so they stack on a phone.
+Text in an image cannot be selected, so a card is a table with its command as text between
+two images, the description (<name>.svg) and the chips (<name>-chips.svg). Two cards in a
+row float left and right, so they stack on a phone. A card shows its install command, or the
+address of a page when one command does not install it.
 
 Cards named in WIDE fill the row on a wide window and use the normal card elsewhere.
 Cards in FEATURED are highlighted and show the parts they join and the result. Cards in
-HIGHLIGHTED are normal cards in the highlight colours.
+HIGHLIGHTED are normal cards with the description in the highlight colours.
 Section dividers (assets/section/) hold the space above each heading, because GitHub
 removes custom CSS. They are narrower than a phone, so they never shrink.
 """
@@ -46,7 +47,7 @@ TOOLS = {
                     "github.com/jacob-adm/ai-automation-engineer-workstation", ["Ubuntu", "macOS", "shell", "Rust"]),
     "harness-2609": ("Coding agent harness built from the 18 recommendations of arXiv "
                      "2609.00006, each traced to a test, four with a stated deviation. Independent and unofficial.",
-                     'h2609 --check "make test" "Fix the failing test"', ["sandbox", "MCP", "ACP"]),
+                     "pipx install git+https://github.com/jacob-adm/harness-2609", ["sandbox", "MCP", "ACP"]),
     "harness2": ("Google Research framework that refines an agent's harness for each task. My pull request "
                  "removes listed API keys and host tokens from agent subprocesses.",
                  "google-research/harness2 pull request 37", ["contributor", "merged", "Python"]),
@@ -70,22 +71,22 @@ TOOLS = {
                               "github.com/jacob-adm/devdrop-agent-testers", ["study", "Android", "AI tester"]),
     "air-sweep": ("Lists the aircraft near a point right now, nearest first, as a command, one "
                   "JSON object or an MCP tool an agent can call.",
-                  "air-sweep --json --airborne LAT LON", ["MCP", "JSON", "ADS-B"]),
+                  "pip install git+https://github.com/jacob-adm/air-sweep", ["MCP", "JSON", "ADS-B"]),
     "origin-count": ("Tells an agent how many separate sources are behind a set of news pages. "
                      "Republished copies of one report count once.",
-                     "origin-count --json --bundle FILE", ["MCP", "JSON", "Offline"]),
+                     "pip install git+https://github.com/jacob-adm/origin-count", ["MCP", "JSON", "Offline"]),
     "local-take": ("Makes short video clips with sound from a prompt or a still image, using a "
                    "model that runs on your Mac.",
-                   "local-take make --image FILE PROMPT", ["MCP", "JSON", "Local model"]),
+                   "pip install git+https://github.com/jacob-adm/local-take", ["MCP", "JSON", "Local model"]),
     "tune-verdict": ("Fine-tunes small models on a Mac or Linux and says which run scores better "
                      "beyond the noise, and whether a GGUF's chat template changes the score.",
-                     "tune-verdict verdict --base FILE RUN_FILE...", ["MCP", "JSON", "MLX", "PyTorch"]),
+                     "pip install git+https://github.com/jacob-adm/tune-verdict", ["MCP", "JSON", "MLX", "PyTorch"]),
     "lakehouse-receipts": ("Says whether a failed Databricks run is safe to repair, finds runs that wrote "
                            "rows twice, runs tests there and deploys only what was approved.",
-                           "lakehouse-receipts repair RUN_ID", ["Databricks", "Unity Catalog", "JSON"]),
+                           "pip install git+https://github.com/jacob-adm/lakehouse-receipts", ["Databricks", "Unity Catalog", "JSON"]),
     "ado-board-agent": ("Runs any coding agent from Azure DevOps Boards cards. One agent takes a card, and "
                         "the tool closes it only after the pull request is merged.",
-                        "ado-board-agent watch --once", ["Azure DevOps", "GitHub", "JSON"]),
+                        "pip install git+https://github.com/jacob-adm/ado-board-agent", ["Azure DevOps", "GitHub", "JSON"]),
     "bug-age": ("Measures how long fixed bugs lived, in commits, days and releases, from git "
                 "history alone. Rust and Python projects, with an MCP server that reads its reports.",
                 "pip install bug-age", ["MCP", "JSON", "metrics"]),
@@ -103,7 +104,7 @@ TOOLS = {
                   "github.com/jacob-adm/promptpro", ["macOS", "Linux", "browser extension"]),
     "raised-panes": ("Skin for iTerm2 on macOS that turns every pane into its own raised card. Light, "
                      "dark, or the two alternating like an Othello board.",
-                     "panes othello", ["iTerm2", "macOS", "Python"]),
+                     "pipx install git+https://github.com/jacob-adm/raised-panes", ["iTerm2", "macOS", "Python"]),
     "rhythm-wheel": ("Web app that shows a rhythm as a circle. Turn the rings until eleven dance "
                      "rhythms fall into place, hear them and see the steps.",
                      "jacob-adm.github.io/rhythm-wheel", ["web app", "offline", "music"]),
@@ -140,63 +141,20 @@ FEATURED = {
                   ["desktop app", "browser extension", "command line", "MCP server"], "one local library",
                   "The desktop app, browser extension, command line and MCP server share one local library."),
 }
-HIGHLIGHTED = {"harness-2609", "harness2"}  # the normal card in the highlight colours
+HIGHLIGHTED = {"harness-2609", "harness2"}  # the description in the highlight colours
 
 
-def featured_card(name, t, wide=False):
-    """The highlighted card: description, note, the parts it joins with their result, install, chips."""
-    desc, install, chips = TOOLS[name]
-    note, steps, result, _ = FEATURED[name]
-    w, width = (ROW_W, 112) if wide else (CARD_W, 54)
-    b = [f'<text x="24" y="42" font-family="{MONO}" font-size="23" font-weight="700" fill="{t["accent"]}">{escape(name)}</text>']
-    y = 70
-    for text, color in ((desc, t["text"]), (note, t["muted"])):
-        for line in wrap(text, width):
-            b.append(f'<text x="24" y="{y}" font-family="{FONT}" font-size="13.5" fill="{color}">{escape(line)}</text>')
-            y += 19
-        y += 7
-    x = 24
-    y -= 9
-    for step in steps:
-        sw = round(7.3 * len(step)) + 18
-        if x + sw > w - 22:
-            x, y = 24, y + 32
-        b.append(f'<rect x="{x}" y="{y}" width="{sw}" height="26" rx="6" fill="{t["bg"]}" stroke="{t["border"]}"/>')
-        b.append(f'<text x="{x + sw/2}" y="{y+17}" text-anchor="middle" font-family="{MONO}" font-size="12" fill="{t["text"]}">{step}</text>')
-        x += sw + 7
-    if not wide:
-        x, y = 24, y + 32
-    b.append(f'<text x="{x + (6 if wide else 0)}" y="{y+18}" font-family="{FONT}" font-size="14" font-weight="700" fill="{t["accent"]}">\u2192 {result}</text>')
-    y += 38
-    b.append(f'<rect x="24" y="{y}" width="{w-48}" height="24" rx="5" fill="{t["bg"]}"/>')
-    b.append(f'<text x="34" y="{y+17}" font-family="{MONO}" font-size="12" fill="{t["text"]}">{escape(install)}</text>')
-    y += 32
-    x = 24
-    for c in chips:
-        cw = 7 * len(c) + 16
-        b.append(f'<rect x="{x}" y="{y}" width="{cw}" height="20" rx="10" fill="{t["bg"]}"/>')
-        b.append(f'<text x="{x + cw/2}" y="{y+14}" text-anchor="middle" font-family="{FONT}" font-size="11.5" font-weight="600" fill="{t["accent"]}">{escape(c)}</text>')
-        x += cw + 6
-    h = y + 34
-    frame = f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="10" fill="{t["chip"]}" stroke="{t["accent"]}" stroke-width="2"/>'
-    return svg(w, h + 8, frame + "".join(b))  # as much space below as between the other rows
-
-
-def is_split(name):
-    """Cards with an install command, and the one that shares a row with such a card."""
-    return TOOLS[name][1].startswith(("pip install ", "brew install ")) or name == "devdrop-agent-testers"
-
-
-def split_card(name, t, wide=False):
-    """The two images of a card whose command is text: the description and the chips."""
+def card(name, t, wide=False):
+    """The two images of a card: the description and the chips."""
     desc, _, chips = TOOLS[name]
     w, max_lines, width = (ROW_W - CELL_PAD, 2, 108) if wide else (CARD_W - CELL_PAD, 3, 54)
     lines = wrap(desc, width)
     if len(lines) > max_lines:
         raise ValueError(f"{name}: description does not fit on {max_lines} lines")
     featured = name in FEATURED
-    left, y = (16, 34) if featured else (0, 22)
-    b = [f'<text x="{left}" y="{y}" font-family="{MONO}" font-size="{23 if featured else 17}" font-weight="700" fill="{t["accent"] if featured else t["text"]}">{escape(name)}</text>']
+    panel = featured or name in HIGHLIGHTED
+    left, y = (16, 34) if featured else (16, 28) if panel else (0, 22)
+    b = [f'<text x="{left}" y="{y}" font-family="{MONO}" font-size="{23 if featured else 17}" font-weight="700" fill="{t["accent"] if panel else t["text"]}">{escape(name)}</text>']
     y += 26
     blocks = [(lines, t["text"] if featured else t["muted"])]
     if featured:
@@ -219,48 +177,19 @@ def split_card(name, t, wide=False):
             x, y = left, y + 32
         b.append(f'<text x="{x + (6 if wide else 0)}" y="{y+18}" font-family="{FONT}" font-size="14" font-weight="700" fill="{t["accent"]}">\u2192 {FEATURED[name][2]}</text>')
         h = y + 42
-        b.insert(0, f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="8" fill="{t["chip"]}" stroke="{t["accent"]}" stroke-width="2"/>')
-        head = svg(w, h + 8, "".join(b))
     else:
-        head = svg(w, 42 + 19 * (len(lines) if wide else max_lines), "".join(b))  # cards that share a row are equally tall
+        h = (52 if panel else 42) + 19 * (len(lines) if wide else max_lines)  # cards that share a row are equally tall
+    if panel:
+        b.insert(0, f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="8" fill="{t["chip"]}" stroke="{t["accent"]}" stroke-width="2"/>')
+        h += 8
+    head = svg(w, h, "".join(b))
     x, b = 0, []
     for c in chips:
         cw = 7 * len(c) + 16
         b.append(f'<rect x="{x}" y="6" width="{cw}" height="20" rx="10" fill="{t["chip"]}"/>')
         b.append(f'<text x="{x + cw/2}" y="20" text-anchor="middle" font-family="{FONT}" font-size="11.5" font-weight="600" fill="{t["accent"]}">{escape(c)}</text>')
         x += cw + 6
-    return head, svg(w, 28, "".join(b))
-
-
-def card(name, t, wide=False):
-    if name in FEATURED:
-        return featured_card(name, t, wide)
-    desc, install, chips = TOOLS[name]
-    w, max_lines = (ROW_W, 2) if wide else (CARD_W, 3)
-    lines = wrap(desc, 112 if wide else 54)
-    if len(lines) > max_lines:
-        raise ValueError(f"{name}: description does not fit on {max_lines} lines")
-    h = 115 + 19 * (len(lines) if wide else max_lines)  # cards that share a row are equally tall
-    size = min(12, round(356 / (0.61 * len(install)), 1))  # a long command shrinks to fit its box
-    title, inner, chip = t["text"], t["code"], t["chip"]
-    frame = (f'<rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="10" fill="{t["bg"]}" stroke="{t["border"]}"/>'
-             f'<rect x="0.5" y="0.5" width="5" height="{h-1}" rx="2" fill="{t["accent"]}"/>')
-    if name in HIGHLIGHTED:
-        title, inner, chip = t["accent"], t["bg"], t["bg"]
-        frame = f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="10" fill="{t["chip"]}" stroke="{t["accent"]}" stroke-width="2"/>'
-    b = [frame,
-         f'<text x="22" y="34" font-family="{MONO}" font-size="17" font-weight="700" fill="{title}">{escape(name)}</text>']
-    for i, line in enumerate(lines):
-        b.append(f'<text x="22" y="{60 + i*19}" font-family="{FONT}" font-size="13.5" fill="{t["muted"]}">{escape(line)}</text>')
-    b.append(f'<rect x="22" y="{h-62}" width="{w-44}" height="24" rx="5" fill="{inner}"/>')
-    b.append(f'<text x="32" y="{h-45}" font-family="{MONO}" font-size="{size}" fill="{t["text"]}">{escape(install)}</text>')
-    x = 22
-    for c in chips:
-        cw = 7 * len(c) + 16
-        b.append(f'<rect x="{x}" y="{h-30}" width="{cw}" height="20" rx="10" fill="{chip}"/>')
-        b.append(f'<text x="{x + cw/2}" y="{h-16}" text-anchor="middle" font-family="{FONT}" font-size="11.5" font-weight="600" fill="{t["accent"]}">{escape(c)}</text>')
-        x += cw + 6
-    return svg(w, h + 2, "".join(b))  # 2px of space, so rows are as far apart as columns
+    return head, svg(w, 52 if name in ONE_LINE else 28, "".join(b))  # one text line is 24px
 
 
 def divider(number, t):
@@ -284,6 +213,7 @@ REPO = "https://github.com/jacob-adm/"
 CELL_W, CELL_H, RAIL_H = 172, 32, 66
 ROW_W, CARD_W = 844, 418  # the 846px README column, less room for an 8px gutter that varies with font size
 WIDE = {"bug-age", "concept-pair-grader", "glassbox", "pr-merge-audit", "PromptPro", "studies", "suite-gate"}
+ONE_LINE = {"harness2", "homenet", "devdrop-agent-testers", "rhythm-wheel"}  # their neighbour's command takes two lines
 CELL_PAD = 28  # the space and border GitHub puts around the content of a table cell
 WIDE_FROM = 1280  # window width at which the README column reaches ROW_W
 DIVIDER_W = 240
@@ -354,11 +284,11 @@ def card_html(name):
     if name in FEATURED:
         text += f" {FEATURED[name][0]} {FEATURED[name][3]}"
     return card_picture(name, f"{name.lower()}.svg", escape(text, {'"': "&quot;"}),
-                        CARD_W - CELL_PAD if is_split(name) else CARD_W)
+                        CARD_W - CELL_PAD)
 
 
 def command_html(name):
-    """The command as text and the chips, which follow the description in a split card."""
+    """The command as text and the chips, which follow the description."""
     chips = card_picture(name, f"{name.lower()}-chips.svg", "", CARD_W - CELL_PAD)
     return f"<br><code>{escape(TOOLS[name][1])}</code><br>{chips}</td>"
 
@@ -373,21 +303,17 @@ def write_readme():
                        lambda _: card_html(name), s)
         if n != 1:
             raise ValueError(f"{name}: {n} cards in README.md")
-        if is_split(name):
-            s, n = re.subn(rf'(<img src="assets/{name.lower()}\.svg"[^>]*></picture></a>)<br><code>.*?</td>',
-                           lambda m: m[1] + command_html(name), s)
-            if n != 1:
-                raise ValueError(f"{name}: {n} commands in README.md")
+        s, n = re.subn(rf'(<img src="assets/{name.lower()}\.svg"[^>]*></picture></a>)<br><code>.*?</td>',
+                       lambda m: m[1] + command_html(name), s)
+        if n != 1:
+            raise ValueError(f"{name}: {n} commands in README.md")
     readme.write_text(s)
 
 
 def write_card(folder, name, t, wide=False):
-    if is_split(name):
-        head, chips = split_card(name, t, wide)
-        (folder / f"{name.lower()}.svg").write_text(head)
-        (folder / f"{name.lower()}-chips.svg").write_text(chips)
-    else:
-        (folder / f"{name.lower()}.svg").write_text(card(name, t, wide))
+    head, chips = card(name, t, wide)
+    (folder / f"{name.lower()}.svg").write_text(head)
+    (folder / f"{name.lower()}-chips.svg").write_text(chips)
 
 
 def main():
