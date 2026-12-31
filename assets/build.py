@@ -182,14 +182,16 @@ def card(name, t, wide=False):
     if panel:
         b.insert(0, f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="8" fill="{t["chip"]}" stroke="{t["accent"]}" stroke-width="2"/>')
         h += 8
-    head = svg(w, h, "".join(b))
+    # The page's own background, so the text stays readable if the picture and the page differ in theme.
+    ground = f'<rect width="{w}" height="100%" fill="{t["bg"]}"/>'
+    head = svg(w, h, ground + "".join(b))
     x, b = 0, []
     for c in chips:
         cw = 7 * len(c) + 16
         b.append(f'<rect x="{x}" y="6" width="{cw}" height="20" rx="10" fill="{t["chip"]}"/>')
         b.append(f'<text x="{x + cw/2}" y="20" text-anchor="middle" font-family="{FONT}" font-size="11.5" font-weight="600" fill="{t["accent"]}">{escape(c)}</text>')
         x += cw + 6
-    return head, svg(w, 52 if name in ONE_LINE else 28, "".join(b))  # one text line is 24px
+    return head, svg(w, 52 if name in ONE_LINE else 28, ground + "".join(b))  # one text line is 24px
 
 
 def divider(number, t):
