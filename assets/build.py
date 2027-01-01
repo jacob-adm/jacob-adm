@@ -91,6 +91,9 @@ TOOLS = {
     "bug-age": ("Measures how long fixed bugs lived, in commits, days and releases, from git "
                 "history alone. Rust and Python projects, with an MCP server that reads its reports.",
                 "pip install bug-age", ["MCP", "JSON", "metrics"]),
+    "prompt-cicd-example": ("Working example of CI/CD for prompts and chat templates. A pull request shows "
+                            "the exact text each model receives, and a merge updates a live page.",
+                            "github.com/jacob-adm/prompt-cicd-example", ["GitHub Actions", "Hugging Face", "Python"]),
     "concept-pair-grader": ("Notebook that measures whether independent judges agree with the 38 grades "
                             "of an interdisciplinary assessment. Only AI models have judged so far.",
                             "concept_pair_grader.ipynb", ["notebook", "AI judges", "Krippendorff's alpha"]),
@@ -215,7 +218,7 @@ STAGES = [
 REPO = "https://github.com/jacob-adm/"
 CELL_W, CELL_H, RAIL_H = 172, 32, 66
 ROW_W, CARD_W = 844, 411  # inside the 846px README column, two cards with their borders and a 20px gap
-WIDE = {"bug-age", "concept-pair-grader", "glassbox", "pr-merge-audit", "PromptPro", "studies", "suite-gate"}
+WIDE = {"concept-pair-grader", "glassbox", "pr-merge-audit", "PromptPro", "studies", "suite-gate"}
 ONE_LINE = {"harness2", "homenet", "devdrop-agent-testers", "rhythm-wheel"}  # their neighbour's command takes two lines
 CELL_PAD = 28  # the space and border GitHub puts around the content of a table cell
 WIDE_FROM = 1280  # window width at which the README column reaches ROW_W
